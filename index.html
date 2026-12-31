@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LifeLink – Because Every Life Matters</title>
+
+  <style>
+    /* =========================================================
+       1. THEME VARIABLES & BASE
+       ========================================================= */
+    :root {
+      --red: #D7192D;
+      --crim: #A8071A;
+      --bur: #650816;
+      --bg: #F8F9FB;
+      --blush: #FFF0F1;
+      --navy: #14243D;
+      --mut: #65738A;
+      --bd: #E5EAF0;
+      --card: #fff;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+   
+
+    :root[data-theme="dark"] {
+      --bg: #0F1623; --card: #172033; --navy: #EEF2F8;
+      --mut: #9AA8BF; --bd: #2A3650; --blush: #2B1520;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+    body {
+      margin: 0;
+      font: 15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid #f59aa4; outline-offset: 2px; }
+
+    /* =========================================================
+       2. HEADER & NAVIGATION
+       ========================================================= */
+    .top {
+      display: flex; align-items: center; gap: 22px;
+      padding: 14px 5vw;
+      background: var(--card);
+      border-bottom: 1px solid var(--bd);
+      position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    }
+
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 21px; }
+    .links { display: flex; gap: 22px; margin: 0 auto; font-size: 13px; font-weight: 600; }
+    .links a { padding: 10px 0; color: var(--navy); }
+    .links a.on { color: var(--red); }
+
+    .burger {
+      display: none; background: none; border: 0;
+      font-size: 26px; color: var(--navy);
+      min-height: 44px; min-width: 44px; margin-left: auto;
+    }
+
+    .note { background: var(--bur); color: #fff; font-size: 12px; text-align: center; padding: 7px 12px; }
+
+    /* =========================================================
+       3. BUTTONS
+       ========================================================= */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--red); color: #fff;
+      border: 1.5px solid var(--red); border-radius: 10px;
+      padding: 11px 20px;
+      font: inherit; font-weight: 700;
+      cursor: pointer; min-height: 44px;
+    }
+    .btn:hover { background: var(--crim); }
+    .btn.o { background: transparent; color: var(--red); }
+    .btn.o:hover { background: var(--blush); }
+    .btn.dk { background: var(--crim); border-color: var(--crim); }
+    .btn.sm { min-height: 38px; padding: 8px 18px; }
+
+    /* =========================================================
+       4. HOME PAGE (hero, trust badges, sections, cards)
+       ========================================================= */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px;
+      padding: 50px 5vw 30px;
+      position: relative; overflow: hidden;
+      background: radial-gradient(circle at 85% 20%, var(--blush), transparent 55%);
+    }
+
+    h1 { font-size: clamp(40px, 6.5vw, 72px); line-height: 1; margin: 0 0 20px; letter-spacing: -2px; }
+    h1 b { color: var(--red); display: block; }
+
+    .hero p { color: var(--mut); max-width: 44ch; font-size: 16px; }
+    .cta { display: flex; gap: 14px; flex-wrap: wrap; margin: 24px 0; }
+
+    .art { position: relative; min-height: 340px; display: grid; place-items: center; }
+    .art svg { width: min(380px, 90%); filter: drop-shadow(0 24px 30px rgba(168, 7, 26, .3)); }
+    .script {
+      position: absolute; right: 4%; bottom: 0;
+      font: italic 700 24px/1.2 "Segoe Script", "Brush Script MT", cursive;
+      color: var(--navy); transform: rotate(-8deg);
+    }
+
+    .trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+    .trust div { display: flex; gap: 12px; align-items: center; font-size: 13px; font-weight: 600; }
+    .ic {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--blush); color: var(--red);
+      display: grid; place-items: center; font-size: 20px; flex: none;
+    }
+
+    .sec { padding: 40px 5vw; }
+    .sec h2 { font-size: 28px; margin: 0 0 6px; }
+    .sec > p { color: var(--mut); margin: 0 0 22px; }
+
+    .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--bd);
+      border-radius: 14px; padding: 20px;
+      box-shadow: 0 1px 3px rgba(20, 36, 61, .05);
+    }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; color: var(--mut); font-size: 14px; }
+
+    .wrap { padding: 30px 5vw; }
+
+    /* =========================================================
+       5. FORMS (registration wizard, login)
+       ========================================================= */
+    .reg { display: grid; grid-template-columns: 240px 1fr; gap: 30px; max-width: 980px; margin: auto; }
+
+    .stp { list-style: none; margin: 0; padding: 0; }
+    .stp li { display: flex; gap: 12px; align-items: center; padding: 14px 0; color: var(--mut); font-size: 14px; }
+    .stp i {
+      font-style: normal; width: 32px; height: 32px; border-radius: 50%;
+      border: 1.5px solid var(--bd); background: var(--card);
+      display: grid; place-items: center; font-weight: 700;
+    }
+    .stp li.on { color: var(--red); font-weight: 700; }
+    .stp li.on i { background: var(--red); border-color: var(--red); color: #fff; }
+    .stp li.dn i { background: var(--blush); color: var(--red); border-color: var(--red); }
+
+    label { display: block; font-weight: 600; font-size: 13px; margin: 14px 0 5px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px;
+      border: 1px solid var(--bd); border-radius: 10px;
+      font: inherit; background: var(--card); color: var(--navy);
+      min-height: 44px;
+    }
+    .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    .er { color: #B42318; font-size: 13px; min-height: 20px; }
+    .hgrp { border: 1px solid var(--bd); border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
+    .hgrp h4 { margin: 0 0 4px; font-size: 14px; }
+
+    /* =========================================================
+       6. DASHBOARDS (hospital & admin)
+       ========================================================= */
+    .dash { display: grid; grid-template-columns: 230px 1fr; min-height: calc(100vh - 140px); }
+
+    .side { background: var(--bur); color: #fff; padding: 20px 14px; display: flex; flex-direction: column; gap: 4px; }
+    .side .logo { padding: 0 10px 18px; }
+    .side a {
+      padding: 11px 12px; border-radius: 8px;
+      color: #f3cdd2; font-weight: 600; font-size: 14px;
+      display: flex; gap: 10px; align-items: center;
+      min-height: 44px; cursor: pointer;
+    }
+    .side a.on { background: var(--red); color: #fff; }
+    .side .sp { flex: 1; }
+
+    .main { padding: 26px 4vw; min-width: 0; }
+    .mh { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .mh h2 { margin: 0; font-size: 22px; }
+    .two { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
+
+    .q {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px; border-radius: 10px; background: var(--bg);
+      margin-bottom: 8px; font-size: 14px;
+    }
+    .q b { font-size: 18px; }
+
+    .urg { background: var(--blush); border: 1px solid #f6c6cb; border-radius: 12px; padding: 16px; margin-top: 12px; }
+    .urg h4 { margin: 0 0 4px; color: var(--crim); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .stats b { font-size: 28px; display: block; }
+    .stats span { color: var(--mut); font-size: 13px; }
+
+    /* Donor search */
+    .fb { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 12px; align-items: end; margin-bottom: 18px; }
+    .fb label { margin-top: 0; }
+
+    .dn { display: flex; align-items: center; gap: 16px; padding: 14px 18px; margin-bottom: 12px; flex-wrap: wrap; }
+    .dn .i { flex: 1; min-width: 150px; }
+    .dn small { color: var(--mut); display: block; font-size: 12px; }
+    .av {
+      width: 54px; height: 54px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-weight: 800; color: #fff; flex: none;
+      background: linear-gradient(135deg, #D7192D, #650816);
+    }
+
+    /* Tags / status pills */
+    .tag { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: #E3F5EC; color: #12805C; }
+    .tag.r { background: var(--blush); color: var(--crim); }
+    .tag.y { background: #FEF3C7; color: #92400E; }
+    .tag.b { background: #E0ECFF; color: #1D4ED8; }
+
+    /* Admin donut chart */
+    .donut {
+      width: 190px; height: 190px; border-radius: 50%;
+      background: conic-gradient(#D7192D 0 28%, #F97316 28% 38%, #F59E0B 38% 62%, #16A34A 62% 70%,
+                                 #38BDF8 70% 78%, #6366F1 78% 86%, #A78BFA 86% 89%, #CBD5E1 89% 100%);
+      display: grid; place-items: center;
+    }
+    .donut div {
+      width: 116px; height: 116px; border-radius: 50%;
+      background: var(--card);
+      display: grid; place-items: center; text-align: center;
+      font-size: 12px; color: var(--mut);
+    }
+    .donut b { font-size: 26px; color: var(--navy); display: block; line-height: 1; }
+    .leg { font-size: 13px; display: grid; gap: 6px; }
+    .leg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--bd); }
+    th { color: var(--mut); font-weight: 600; font-size: 12px; }
+    .ov { overflow-x: auto; }
+
+    /* =========================================================
+       7. FOOTER & TOAST
+       ========================================================= */
+    footer { background: var(--bur); color: #f3cdd2; padding: 30px 5vw; font-size: 14px; }
+
+    #toast {
+      position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      left: 50%; transform: translateX(-50%);
+      background: var(--navy); color: var(--bg);
+      padding: 12px 18px; border-radius: 10px;
+      display: none; z-index: 9;
+    }
+
+    /* =========================================================
+       8. RESPONSIVE (mobile)
+       ========================================================= */
+    @media (max-width: 860px) {
+      .links, .top > .btn { display: none; }
+      .top.open .links {
+        display: flex; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--card); padding: 10px 5vw; gap: 0;
+        border-bottom: 1px solid var(--bd);
+      }
+      .burger { display: block; }
+
+      .hero, .reg, .two, .dash { grid-template-columns: 1fr; }
+      .stp { display: flex; gap: 6px; overflow-x: auto; }
+      .stp li span { display: none; }
+      .stp li.on span { display: inline; }
+
+      .trust { grid-template-columns: 1fr; }
+      .fb, .stats { grid-template-columns: 1fr 1fr; }
+      .f2 { grid-template-columns: 1fr; }
+
+      .side { flex-direction: row; overflow-x: auto; padding: 10px; }
+      .side .logo, .side .sp { display: none; }
+      .side a { white-space: nowrap; }
+      .art { min-height: 260px; }
+    }
+
+    /* =========================================================
+   REDESIGN (navy + red, matches the mockup)
+   ========================================================= */
+:root { --red:#E11D2E; --crim:#B80F1F; --bur:#0B1730; }
+
+/* Header becomes navy */
+.top { background:#0B1730; border-bottom:0; }
+.top .logo, .links a { color:#fff; }
+.links a.on { color:#FF6B78; }
+.top .btn.o { color:#fff; border-color:rgba(255,255,255,.5); }
+.top .btn.o:hover { background:rgba(255,255,255,.1); }
+.burger { color:#fff; }
+
+/* Hero */
+.hero2 {
+  display:grid; grid-template-columns:1.1fr 1fr; gap:30px; align-items:center;
+  padding:70px 5vw 120px; color:#fff;
+  background: radial-gradient(circle at 80% 30%, #4a1020, transparent 55%), #0B1730;
+}
+.hero2 h1 { color:#fff; font-size:clamp(40px,6vw,68px); line-height:1.05; letter-spacing:-1.5px; margin:0 0 18px; }
+.hero2 h1 b { color:#FF3B4E; display:inline; }
+.hero2 p { color:#cbd5e6; max-width:46ch; font-size:16px; }
+.hero2 .art { min-height:300px; }
+.hero2 .art svg { width:min(340px,85%); filter:drop-shadow(0 20px 40px rgba(225,29,46,.45)); }
+/* Hero background video */
+.hero2 { position:relative; overflow:hidden; isolation:isolate; }
+.hero-video {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:right center; z-index:-1;
+}
+.hero2::after {            /* dark fade on the left so the text stays readable */
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg, rgba(11,23,48,.85) 0%, rgba(11,23,48,.35) 55%, transparent 100%);
+}
+@media (max-width:860px) {
+  .hero2::after { background:rgba(11,23,48,.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-video { display:none; }
+}
+.btn.ghost { background:transparent; color:#fff; border-color:rgba(255,255,255,.6); }
+.btn.ghost:hover { background:rgba(255,255,255,.1); }
+
+/* Stats bar overlapping the hero */
+.statbar {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+  background:var(--card); border:1px solid var(--bd); border-radius:16px;
+  padding:22px; margin:-70px 5vw 0; position:relative;
+  box-shadow:0 14px 34px rgba(11,23,48,.18);
+}
+.statbar div { display:flex; gap:14px; align-items:center; }
+.statbar b { font-size:26px; display:block; line-height:1.1; }
+.statbar span { color:var(--mut); font-size:13px; }
+
+/* Services */
+.svc-head { text-align:center; }
+.svc .card { background:var(--blush); border-color:transparent; }
+.svc .ic { background:var(--card); border-radius:12px; margin-bottom:12px; }
+.svc .more { color:var(--red); font-weight:700; font-size:13px; display:inline-block; margin-top:12px; }
+
+/* Call-to-action banner */
+.banner {
+  margin:10px 5vw 30px; border-radius:16px; padding:44px;
+  background:linear-gradient(120deg, #0B1730 55%, #5a1224); color:#fff;
+}
+.banner h2 { font-size:30px; margin:0 0 8px; }
+.banner p { color:#cbd5e6; max-width:46ch; margin:0 0 18px; }
+
+/* Footer columns */
+.fcols { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:24px; }
+.fcols h4 { color:#fff; margin:0 0 8px; }
+.fcols a { display:block; color:#f3cdd2; padding:3px 0; }
+
+
+
+/* Dashboards */
+.stats .card { border-top:3px solid var(--red); }
+.side a.on { box-shadow:0 4px 12px rgba(225,29,46,.35); }
+
+@media (max-width:860px) {
+  .hero2, .fcols { grid-template-columns:1fr; }
+  .statbar { grid-template-columns:1fr; margin-top:-50px; }
+  .banner { padding:28px; }
+  .top.open .links { background:#0B1730; }
+}
+
+/* Scrolling motto bar */
+.note { overflow:hidden; padding:9px 0; font-size:13px; font-weight:600; letter-spacing:.4px; text-align:left; }
+.ticker-track { display:flex; width:max-content; animation:ticker 35s linear infinite; }
+.ticker-track:hover { animation-play-state:paused; }     /* pauses when the mouse is on it */
+.ticker-group { display:flex; flex:none; min-width:100vw; justify-content:space-around; }
+.ticker-group span { padding:0 28px; white-space:nowrap; }
+.ticker-group b { color:#FF6B78; margin-right:8px; }
+@keyframes ticker { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation:none; } }
+
+/* ===== Login page (split screen) ===== */
+.login {
+  display:grid; grid-template-columns:1fr 1fr;
+  max-width:1100px; min-height:640px; margin:34px auto;
+  border-radius:22px; overflow:hidden;
+  background:var(--card); box-shadow:0 24px 60px rgba(11,23,48,.28);
+}
+
+/* Left half: video + text */
+.login-left {
+  position:relative; overflow:hidden; isolation:isolate;
+  color:#fff; padding:38px 42px;
+  display:flex; flex-direction:column;
+  background:#0B1730;                 /* shows if the video cannot load */
+}
+.login-video {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:center 45%; z-index:-1;
+}
+.login-left::after {                  /* dark fade so the text stays readable */
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:
+    linear-gradient(90deg, rgba(6,12,26,.9) 0%, rgba(6,12,26,.55) 55%, rgba(6,12,26,.1) 100%),
+    linear-gradient(0deg, rgba(6,12,26,.9) 0%, transparent 32%);
+}
+.login-logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:22px; }
+.login-left h2 { font-size:36px; line-height:1.1; margin:46px 0 8px; letter-spacing:-.5px; }
+.login-left > p { color:#cbd5e6; margin:0 0 34px; }
+.lf { display:flex; gap:14px; align-items:center; margin-bottom:22px; }
+.lf .ic { width:52px; height:52px; background:rgba(255,255,255,.08); border:1.5px solid rgba(255,255,255,.55); color:#fff; }
+.lf b { display:block; font-size:16px; }
+.lf small { color:#cbd5e6; font-size:13px; }
+.login-quote { margin-top:auto; max-width:34ch; font-size:15px; line-height:1.55; }
+.login-quote small { display:block; margin-top:6px; color:#9fb0cc; }
+
+/* Right half: form */
+.login-right { display:flex; align-items:center; justify-content:center; padding:40px; }
+#lg { width:100%; max-width:400px; }
+#lg h2 { margin:0 0 4px; font-size:24px; }
+#lg p { color:var(--mut); }
+#lg input, #lg select { border-radius:12px; padding:13px 14px; }
+#lg .btn { margin-top:8px; background:linear-gradient(180deg, #E11D2E, #B80F1F); border-color:#B80F1F; }
+
+/* People who turned animations off see the still image instead of the video */
+@media (prefers-reduced-motion: reduce) {
+  .login-video { display:none; }
+  .login-left { background:#0B1730 url("login-poster.jpg") center / cover no-repeat; }
+}
+
+/* Phone */
+@media (max-width:860px) {
+  .login { grid-template-columns:1fr; margin:0; border-radius:0; min-height:0; }
+  .login-left { padding:28px 24px; min-height:250px; }
+  .login-left h2 { margin-top:22px; font-size:28px; }
+  .lf, .login-quote { display:none; }       /* keeps the phone view short */
+  .login-right { padding:28px 20px; }
+}
+
+/* ===== Registration page: split design (left video + right form) ===== */
+.ico { stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+.regx {
+  display:grid; grid-template-columns:1fr 1fr;
+  max-width:1180px; margin:10px auto 34px;
+  border-radius:22px; overflow:hidden;
+  background:var(--card); box-shadow:0 24px 60px rgba(11,23,48,.22);
+}
+
+/* Left half */
+.regx-left {
+  position:relative; overflow:hidden; isolation:isolate;
+  display:flex; flex-direction:column; min-height:660px;
+  padding:36px 40px; color:#fff; background:#0B1730;
+}
+.regx-art {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:right center; z-index:-1;
+}
+.regx-left::after {               /* dark fade so the text stays readable */
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:
+    linear-gradient(90deg, rgba(6,12,26,.88) 0%, rgba(6,12,26,.5) 50%, rgba(6,12,26,0) 85%),
+    linear-gradient(0deg, rgba(6,12,26,.85) 0%, transparent 30%);
+}
+.regx-logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:22px; }
+.regx-left h2 { font-size:clamp(30px,3.4vw,42px); line-height:1.1; margin:34px 0 10px; letter-spacing:-.5px; }
+.regx-left > p { color:#cbd5e6; max-width:30ch; margin:0 0 28px; font-size:17px; }
+.rf { display:flex; gap:14px; align-items:center; margin-bottom:18px; }
+.rf .ic { width:48px; height:48px; background:rgba(255,255,255,.08); border:1.5px solid rgba(255,255,255,.55); color:#fff; }
+.rf .ic svg { width:22px; height:22px; }
+.rf b { display:block; font-size:16px; }
+.rf small { color:#cbd5e6; font-size:13px; }
+.regx-quote { margin-top:auto; max-width:32ch; font-style:italic; font-size:16px; line-height:1.55; }
+.regx-quote small { display:block; margin-top:8px; font-style:normal; color:#9fb0cc; }
+
+/* Right half */
+.regx-right { padding:34px 38px; background:var(--card); }
+.regx-right .card { border:0; box-shadow:none; padding:30px 0; }
+.rh { display:flex; gap:16px; align-items:center; margin-bottom:22px; }
+.rh-ic { width:58px; height:58px; border-radius:50%; background:var(--blush); color:var(--red); display:grid; place-items:center; flex:none; }
+.rh-ic svg { width:26px; height:26px; }
+.rh h2 { margin:0; font-size:24px; }
+.rh p { margin:2px 0 0; color:var(--mut); font-size:14px; }
+
+/* Horizontal steps */
+.hstp { display:flex; list-style:none; margin:0 0 22px; padding:0; }
+.hstp li { flex:1; text-align:center; position:relative; font-size:12px; font-weight:600; color:var(--mut); }
+.hstp li::before { content:""; position:absolute; top:17px; left:-50%; width:100%; height:2px; background:var(--bd); }
+.hstp li:first-child::before { display:none; }
+.hstp i {
+  position:relative; z-index:1; margin:0 auto 6px;
+  width:34px; height:34px; border-radius:50%;
+  display:grid; place-items:center; font-style:normal; font-weight:700;
+  background:var(--card); border:1.5px solid var(--bd);
+}
+.hstp li.on { color:var(--red); }
+.hstp li.on i { background:var(--red); border-color:var(--red); color:#fff; }
+.hstp li.dn i { background:var(--blush); border-color:var(--red); color:var(--red); }
+.hstp li.on::before, .hstp li.dn::before { background:var(--red); }
+.rstep { margin:0 0 2px; font-size:16px; }
+
+/* Inputs with an icon on the left */
+.fld { position:relative; }
+.fld .fi { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#64748b; display:grid; pointer-events:none; }
+.fld .fi svg { width:18px; height:18px; }
+.fld input { padding-left:44px; }
+
+.safe { display:flex; gap:8px; align-items:center; justify-content:center; color:var(--mut); font-size:12px; margin:14px 0 0; }
+.safe svg { width:14px; height:14px; }
+
+@media (prefers-reduced-motion: reduce) { .regx-art { display:none; } }
+
+@media (max-width:860px) {
+  .regx { grid-template-columns:1fr; margin:0; border-radius:0; }
+  .regx-left { min-height:230px; padding:26px 22px; }
+  .regx-left h2 { margin-top:18px; font-size:28px; }
+  .rf, .regx-quote { display:none; }
+  .regx-right { padding:24px 18px; }
+  .hstp li span { display:none; }
+  .hstp li.on span { display:block; }
+}
+
+/* ===== Create Request page: decorative blood-vessel background ===== */
+.main-bg {
+  background: #fff url("request-bg.jpeg") center / cover no-repeat;
+}
+.main-bg .card {
+  background: rgba(255, 255, 255, .6);      /* lets the vines show through a little */
+  backdrop-filter: blur(2px);
+}
+.main-bg .urg { background: rgba(255, 240, 241, .85); }
+
+/* the image is white, so skip it in dark mode */
+:root[data-theme="dark"] .main-bg { background: var(--bg); }
+:root[data-theme="dark"] .main-bg .card { background: var(--card); backdrop-filter: none; }
+
+/* Blood drop in the Urgent Requests heading */
+.urg h4 { display: flex; align-items: center; gap: 8px; }
+.urg h4 .ico { width: 18px; height: 18px; fill: var(--red); stroke: var(--red); }
+
+/* Organ request page: organ-icon background */
+.main-bg.main-organ {
+  /* Organ request page: organ-icon background */
+.main-bg.main-organ {
+  background: #fff url("organ-bg.jpeg") center / cover no-repeat;
+  padding: 100px 9% 90px 14%;      /* top | right | bottom | left: keeps content away from the icons */
+}
+.main-bg.main-organ .card {
+  background: rgba(255, 255, 255, .94);   /* almost solid, so no icon shows through */
+  backdrop-filter: none;
+}
+
+/* dark mode stays plain */
+:root[data-theme="dark"] .main-bg.main-organ { background: var(--bg); }
+
+/* phone: no room for side margins, so use a lighter look */
+@media (max-width: 860px) {
+  .main-bg.main-organ { padding: 26px 4vw; }
+}
+}
+
+/* keep dark mode plain */
+:root[data-theme="dark"] .main-bg.main-organ { background: var(--bg); }
+
+/* ===== Live radar page ===== */
+.radar-card {
+  max-width:1180px; margin:18px auto; padding:30px 34px;
+  background:#121833; color:#e8ecf7; border-radius:28px;
+  box-shadow:0 24px 60px rgba(11,23,48,.35);
+}
+.radar-head { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding-bottom:20px; border-bottom:1px solid #2a3366; }
+.radar-head h2 { margin:0; font-size:26px; display:flex; align-items:center; gap:12px; color:#fff; }
+.radar-ic { color:#E11D2E; font-size:30px; line-height:1; }
+.radar-r { display:flex; align-items:center; gap:12px; margin:0; font-size:15px; font-weight:500; color:#e8ecf7; }
+.radar-r input { width:200px; min-height:0; padding:0; accent-color:#E11D2E; background:transparent; border:0; }
+.radar-r b { background:#C62828; color:#fff; padding:8px 14px; border-radius:10px; min-width:76px; text-align:center; }
+
+.radar-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; align-items:end; margin:18px 0 6px; }
+.radar-filters label { color:#aab4d4; margin-top:0; }
+.radar-filters select { background:#1a2147; color:#fff; border-color:#2a3366; }
+
+.radar-body { display:grid; grid-template-columns:minmax(300px,520px) 1fr; gap:40px; align-items:center; margin-top:14px; }
+.radar-view svg { width:100%; height:auto; display:block; }
+.radar-side { font-size:16px; line-height:1.7; color:#dbe2f5; }
+.radar-side h3 { font-size:24px; margin:0 0 12px; color:#fff; }
+.radar-side p { margin:0 0 8px; }
+.radar-side b { color:#fff; }
+.rmuted { color:#9aa6cc; font-size:13px !important; margin-top:14px !important; }
+.rwarn { color:#ffb4b4; font-size:13px; }
+.rq { display:flex; justify-content:space-between; gap:12px; padding:10px 14px; margin-bottom:8px; border-radius:10px; background:#1a2147; font-size:15px; }
+.rbtns { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.radar-side .btn.ghost, .radar-filters .btn.ghost { color:#fff; border-color:rgba(255,255,255,.45); }
+
+/* the drawing */
+.r-out   { fill:#0f1429; stroke:#7a1f2b; stroke-width:3; filter:drop-shadow(0 0 16px rgba(225,29,46,.45)); }
+.r-fill  { fill:#121a3a; }
+.r-edge  { fill:none; stroke:#3a4468; stroke-width:1.5; }
+.r-ring  { fill:none; stroke:#3a4468; stroke-width:1; stroke-dasharray:4 5; }
+.r-cross { stroke:#2d3659; stroke-width:1; }
+.r-lbl   { fill:#6d789d; font:11px ui-monospace, Menlo, Consolas, monospace; }
+.r-dir   { fill:#aab4d4; font:700 13px Inter, system-ui, sans-serif; }
+.r-wedge { fill:rgba(225,29,46,.22); }
+.r-beam  { stroke:#F0646F; stroke-width:2.5; stroke-linecap:round; }
+.r-you   { fill:#D32F2F; stroke:#fff; stroke-width:3; }
+.r-youtxt{ fill:#fff; font:700 13px Inter, system-ui, sans-serif; }
+.sweep   { transform-origin:260px 260px; animation:rspin 5s linear infinite; }
+@keyframes rspin { to { transform:rotate(360deg); } }
+.blip { cursor:pointer; outline:none; }
+.b-ring { fill:rgba(95,191,143,.18); stroke:#5fbf8f; stroke-width:2; }
+.b-dot  { fill:#5fbf8f; }
+.b-txt  { fill:#fff; font:700 12px Inter, system-ui, sans-serif; paint-order:stroke; stroke:#0f1429; stroke-width:3px; }
+.blip:hover .b-ring, .blip:focus .b-ring, .blip.sel .b-ring { stroke:#fff; fill:rgba(95,191,143,.4); }
+.blip.sel .b-dot { fill:#fff; }
+
+@media (prefers-reduced-motion: reduce) { .sweep { animation:none; } }
+@media (max-width:860px) {
+  .radar-card { padding:20px 16px; border-radius:20px; }
+  .radar-head h2 { font-size:20px; }
+  .radar-body { grid-template-columns:1fr; gap:20px; }
+}
+
+/* ===== Chat assistant ===== */
+.chat-fab { position:fixed; right:20px; bottom:calc(20px + env(safe-area-inset-bottom, 0px)); width:58px; height:58px; border-radius:50%; border:0; background:var(--red); color:#fff; display:grid; place-items:center; cursor:pointer; box-shadow:0 10px 26px rgba(225,29,46,.45); z-index:20; }
+.chat-fab svg { width:28px; height:28px; }
+.chat-panel { position:fixed; right:20px; bottom:92px; width:360px; max-width:calc(100vw - 24px); height:520px; max-height:calc(100vh - 110px); display:flex; flex-direction:column; background:#fff; border:1px solid var(--bd); border-radius:18px; overflow:hidden; box-shadow:0 20px 50px rgba(11,23,48,.35); z-index:21; }
+.chat-panel[hidden] { display:none; }
+.chat-panel header { background:#0B1730; color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; }
+.chat-panel header small { display:block; color:#aab4d4; font-size:12px; }
+.chat-panel header button { background:none; border:0; color:#fff; font-size:18px; cursor:pointer; min-width:36px; min-height:36px; }
+.chat-msgs { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; background:#F8F9FB; }
+.chat-msgs .m { max-width:90%; padding:10px 12px; border-radius:14px; font-size:14px; line-height:1.45; }
+.chat-msgs .bot { background:#fff; border:1px solid var(--bd); align-self:flex-start; border-bottom-left-radius:4px; color:var(--navy); }
+.chat-msgs .usr { background:var(--red); color:#fff; align-self:flex-end; border-bottom-right-radius:4px; }
+.chat-msgs a { color:var(--red); font-weight:700; text-decoration:underline; }
+.chat-msgs ul, .chat-msgs ol { margin:6px 0; padding-left:20px; }
+.chat-msgs small { display:block; margin-top:6px; color:var(--mut); font-size:12px; }
+.chat-chips { display:flex; gap:6px; flex-wrap:wrap; padding:8px 12px; border-top:1px solid var(--bd); background:#fff; max-height:112px; overflow-y:auto; }
+.chat-chips button { border:1px solid var(--bd); background:var(--blush); color:var(--crim); border-radius:99px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer; }
+.chat-in { display:flex; gap:8px; padding:10px 12px; border-top:1px solid var(--bd); background:#fff; }
+.chat-in input { min-height:40px; padding:8px 12px; border-radius:12px; }
+.chat-in .btn { min-height:40px; }
+@media (max-width:860px) { .chat-panel { left:8px; right:8px; width:auto; bottom:88px; } }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================== PAGE SHELL ===================== -->
+  <div class="note" role="marquee" aria-label="LifeLink motto">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span><b>♥</b>Because Every Life Matters</span>
+      <span><b>♥</b>Donate blood, save lives</span>
+      <span><b>♥</b>Your blood, their second chance</span>
+      <span><b>♥</b>Ek boond khoon, ek nayi zindagi</span>
+    </div>
+    <!-- Same lines again so the loop has no gap. Keep this copy identical to the group above. -->
+    <div class="ticker-group" aria-hidden="true">
+      <span><b>♥</b>Because Every Life Matters</span>
+      <span><b>♥</b>Donate blood, save lives</span>
+      <span><b>♥</b>Your blood, their second chance</span>
+      <span><b>♥</b>Ek boond khoon, ek nayi zindagi</span>
+    </div>
+  </div>
+</div>
+
+  <header class="top" id="top">
+    <a class="logo" href="#/">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#D7192D"/>
+        <path d="M5 11h4l1.5-3 3 6 1.5-3h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      LifeLink
+    </a>
+
+    <nav class="links" aria-label="Main">
+  <a href="#/" data-p="home">Home</a>
+  <a href="#about" data-p="about">About</a>
+  <a href="#/register/blood" data-p="regBlood">Donate Blood</a>
+  <a href="#/register/organ" data-p="regOrgan">Organ Donation</a>
+  <a href="#/hospital" data-p="hospital">Hospitals</a>
+  <a href="#contact" data-p="contact">Contact</a>
+  </nav>
+
+    <a class="btn o sm" href="#/login">Login</a>
+    <a class="btn dk sm" href="#/register">Get Started</a>
+    <button class="burger" id="bg" aria-label="Open menu">☰</button>
+  </header>
+
+  <!-- Pages are rendered here by the router -->
+  <div id="app"></div>
+
+    <footer id="contact">
+    <div class="fcols">
+      <div>
+        <b style="color:#fff;font-size:20px">♥ LifeLink</b><br>
+        “Because Every Life Matters”<br>
+        <small>Team BUMBLEBEE · student prototype. It does not replace hospitals, blood banks or clinicians.</small>
+      </div>
+      <div><h4>Quick Links</h4><a href="#/">Home</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+      <div><h4>Services</h4><a href="#/register/blood">Blood Donation</a><a href="#/register/organ">Organ Donation</a><a href="#/hospital">Hospitals</a></div>
+      <div><h4>Contact</h4>bumblebee.tech.in@gmail.com</div>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+  <script>
+    /* =========================================================
+       1. CONFIG
+       Fill these three EmailJS values to send real OTP emails.
+       The public key is safe to keep in the browser.
+       ========================================================= */
+    const CFG = { SERVICE: "service_m2xqyao", TEMPLATE: "template_702rrls", KEY: "1RmlUGrPVKfhU5UK0" };
+
+    /* =========================================================
+       2. HELPERS
+       ========================================================= */
+    const $ = s => document.querySelector(s);
+
+    // Small popup message at the bottom of the screen
+    const toast = m => {
+      const t = $("#toast");
+      t.textContent = m;
+      t.style.display = "block";
+      clearTimeout(toast.h);
+      toast.h = setTimeout(() => t.style.display = "none", 2600);
+    };
+
+    // Escape user text before putting it into HTML
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+    // Coloured pill for urgency / status values
+    const tag = s => {
+  const cls = { Critical: "r", High: "r", Medium: "y", Low: "", Matched: "", Pending: "b", "In Progress": "b" }[s] || "";
+  return `<span class="tag ${cls}">${esc(s)}</span>`;
+};
+
+    /* =========================================================
+       3. SAMPLE DATA (all fictional)
+       ========================================================= */
+    const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+    const bloodOptions = BLOOD_GROUPS.map(x => `<option>${x}</option>`).join("");
+
+    // State -> cities shown in the dropdowns (add more cities any time)
+const INDIA = {
+  "Andaman and Nicobar Islands": ["Port Blair"],
+  "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Nellore", "Tirupati", "Kurnool", "Rajahmundry", "Kakinada", "Anantapur", "Kadapa"],
+  "Arunachal Pradesh": ["Itanagar", "Naharlagun", "Pasighat", "Tawang", "Ziro", "Bomdila"],
+  "Assam": ["Guwahati", "Dibrugarh", "Silchar", "Jorhat", "Nagaon", "Tinsukia", "Tezpur"],
+  "Bihar": ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur", "Darbhanga", "Purnia", "Arrah", "Begusarai"],
+  "Chandigarh": ["Chandigarh"],
+  "Chhattisgarh": ["Raipur", "Bhilai", "Bilaspur", "Korba", "Durg", "Raigarh", "Jagdalpur"],
+  "Dadra and Nagar Haveli and Daman and Diu": ["Daman", "Silvassa", "Diu"],
+  "Delhi": ["Delhi", "New Delhi", "Dwarka", "Rohini", "Saket"],
+  "Goa": ["Panaji", "Margao", "Vasco da Gama", "Mapusa", "Ponda"],
+  "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar", "Jamnagar", "Gandhinagar", "Junagadh", "Anand"],
+  "Haryana": ["Gurugram", "Faridabad", "Panipat", "Ambala", "Rohtak", "Hisar", "Karnal", "Sonipat", "Yamunanagar"],
+  "Himachal Pradesh": ["Shimla", "Dharamshala", "Mandi", "Solan", "Kullu", "Hamirpur"],
+  "Jammu and Kashmir": ["Srinagar", "Jammu", "Anantnag", "Baramulla"],
+  "Jharkhand": ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro", "Hazaribagh", "Deoghar"],
+  "Karnataka": ["Bengaluru", "Mysuru", "Mangaluru", "Hubballi", "Belagavi", "Kalaburagi", "Davanagere", "Ballari", "Shivamogga"],
+  "Kerala": ["Thiruvananthapuram", "Kochi", "Kozhikode", "Thrissur", "Kollam", "Kannur", "Alappuzha", "Palakkad"],
+  "Ladakh": ["Leh", "Kargil"],
+  "Lakshadweep": ["Kavaratti"],
+  "Madhya Pradesh": ["Bhopal", "Indore", "Jabalpur", "Gwalior", "Ujjain", "Sagar", "Rewa", "Satna"],
+  "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Nashik", "Thane", "Aurangabad", "Solapur", "Kolhapur", "Navi Mumbai", "Amravati"],
+  "Manipur": ["Imphal", "Thoubal", "Churachandpur", "Bishnupur"],
+  "Meghalaya": ["Shillong", "Tura", "Jowai"],
+  "Mizoram": ["Aizawl", "Lunglei", "Champhai"],
+  "Nagaland": ["Kohima", "Dimapur", "Mokokchung"],
+  "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Berhampur", "Sambalpur", "Puri"],
+  "Puducherry": ["Puducherry", "Karaikal"],
+  "Punjab": ["Ludhiana", "Amritsar", "Jalandhar", "Patiala", "Bathinda", "Mohali", "Pathankot"],
+  "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer", "Bikaner", "Alwar", "Bhilwara"],
+  "Sikkim": ["Gangtok", "Namchi", "Gyalshing", "Mangan"],
+  "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem", "Tirunelveli", "Erode", "Vellore", "Thoothukudi"],
+  "Telangana": ["Hyderabad", "Secunderabad", "Warangal", "Nizamabad", "Karimnagar", "Khammam"],
+  "Tripura": ["Agartala", "Udaipur", "Dharmanagar"],
+  "Uttar Pradesh": ["Lucknow", "Kanpur", "Ghaziabad", "Noida", "Greater Noida", "Agra", "Varanasi", "Prayagraj", "Meerut", "Bareilly", "Aligarh", "Moradabad", "Gorakhpur", "Mathura", "Jhansi", "Saharanpur"],
+  "Uttarakhand": ["Dehradun", "Haridwar", "Haldwani", "Roorkee", "Rishikesh", "Nainital"],
+  "West Bengal": ["Kolkata", "Howrah", "Durgapur", "Asansol", "Siliguri", "Bardhaman", "Kharagpur"]
+};
+const stateOptions = Object.keys(INDIA).map(s => `<option>${s}</option>`).join("");
+// Organs shown to organ donors (grouped)
+const ORGANS = {
+  "Can be donated while alive": ["Kidney", "Part of liver"],
+  "Can be donated after death": ["Heart", "Lungs", "Liver", "Kidneys", "Pancreas", "Small intestine", "Corneas (eyes)", "Skin", "Bones and tissue", "Heart valves"]
+};
+const ORGAN_NAMES = [...new Set(Object.values(ORGANS).flat())];
+
+    // [name, group, distance, availability, reason, match strength]
+    const DON = [
+      ["Rahul S.", "B+", "1.2 km", "Today",         "Compatible blood group · Nearby",   "Strong"],
+      ["Priya S.", "B+", "2.4 km", "Tomorrow",      "Compatible blood group · Nearby",   "Strong"],
+      ["Amit V.",  "O-", "3.7 km", "Today",         "Universal donor group · Nearby",    "Strong"],
+      ["Neha G.",  "O+", "4.1 km", "Within 2 days", "Compatible blood group · Nearby",   "Good"]
+    ];
+
+    // [type, group, urgency, status]
+    const REQ = [
+      ["Blood", "B+",     "High",   "Matched"],
+      ["Blood", "O-",     "Medium", "Pending"],
+      ["Organ", "Kidney", "High",   "In Progress"],
+      ["Blood", "A+",     "Low",    "Matched"],
+      ["Blood", "AB+",    "Medium", "Pending"]
+    ];
+    // Requests created on the "Create Blood Request" page are saved in this browser
+const LS_REQ = "ll_requests";
+const savedReqs = () => { try { return JSON.parse(localStorage.getItem(LS_REQ) || "[]"); } catch (e) { return []; } };
+const saveReq = r => { try { localStorage.setItem(LS_REQ, JSON.stringify([r, ...savedReqs()])); return true; } catch (e) { return false; } };
+const updateReqs = list => { try { localStorage.setItem(LS_REQ, JSON.stringify(list)); return true; } catch (e) { return false; } };
+
+// New requests first, then the sample ones
+const allReqs = () => [
+  ...savedReqs(),
+  ...REQ.map(r => ({ type: r[0], group: r[1], units: "–", loc: "–", urgency: r[2], status: r[3] }))
+];
+
+// Numbers for the dashboard cards (sample numbers + your new requests)
+const reqStats = () => {
+  const s = savedReqs();
+  const done = s.filter(r => r.status === "Completed").length;
+  return [["Total requests", 12 + s.length], ["Pending", 5 + s.length - done], ["Matched", 4], ["Completed", 3 + done]];
+};
+const urgentCount = () =>
+  2 + savedReqs().filter(r => r.status !== "Completed" && ["Critical", "High"].includes(r.urgency)).length;
+  // ---------- Donors and contact requests (saved in this browser) ----------
+const LS_DON = "ll_donors", LS_CON = "ll_contacts";
+const readJSON = (k, fallback) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v === null ? fallback : v; } catch (e) { return fallback; } };
+const saveDonors   = l => { try { localStorage.setItem(LS_DON, JSON.stringify(l)); return true; } catch (e) { return false; } };
+const contacts     = () => readJSON(LS_CON, []);
+const saveContacts = l => { try { localStorage.setItem(LS_CON, JSON.stringify(l)); return true; } catch (e) { return false; } };
+
+// All donors registered in this browser (also picks up donors saved by the older version)
+const registeredDonors = () => {
+  const list = readJSON(LS_DON, []);
+  ["blood", "organ"].forEach(t => {
+    const old = readJSON("ll_donor_" + t, null);
+    if (old && !list.some(d => d.type === t && String(d.email).toLowerCase() === String(old.email).toLowerCase()))
+      list.push({ ...old, id: "old-" + t, phone: old.phone || "", av: true });
+  });
+  return list;
+};
+
+// Who can give blood to whom
+const CAN_GIVE = {
+  "O-": ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"], "O+": ["O+", "A+", "B+", "AB+"],
+  "A-": ["A-", "A+", "AB-", "AB+"], "A+": ["A+", "AB+"],
+  "B-": ["B-", "B+", "AB-", "AB+"], "B+": ["B+", "AB+"],
+  "AB-": ["AB-", "AB+"], "AB+": ["AB+"]
+};
+
+// "Rahul Sharma" -> "Rahul S." (donors are shown by first name only)
+const shortName = n => { const p = String(n || "Donor").trim().split(/\s+/); return p[0] + (p[1] ? " " + p[1][0].toUpperCase() + "." : ""); };
+
+// Filled when you press "Find donors" on a request
+let DONOR_PREFILL = null;
+
+    // Sample hospitals: HOSPITALS[state][city] = [[name, type], ...]
+    // type: "b" = blood donation / blood bank, "o" = organ transplant centre, "bo" = both
+    // SAMPLE DATA: verify each entry before launch.
+    const HOSPITALS = {
+      "delhi": {
+        delhi: [
+          ["AIIMS New Delhi", "bo"],
+          ["Safdarjung Hospital", "bo"],
+          ["Ram Manohar Lohia Hospital", "bo"],
+          ["Institute of Liver and Biliary Sciences (ILBS)", "bo"],
+          ["Sir Ganga Ram Hospital", "bo"],
+          ["Lok Nayak Hospital", "b"]
+        ]
+      },
+      "uttar pradesh": {
+        lucknow: [
+          ["King George's Medical University (KGMU)", "bo"],
+          ["SGPGIMS", "bo"],
+          ["Dr. Ram Manohar Lohia Institute", "bo"],
+          ["Balrampur Hospital", "b"]
+        ],
+        kanpur: [
+          ["Hallett Hospital (GSVM)", "b"],
+          ["Lala Lajpat Rai Hospital", "b"]
+        ]
+      },
+      "maharashtra": {
+        mumbai: [
+          ["KEM Hospital", "bo"],
+          ["Sion Hospital (LTMG)", "bo"],
+          ["JJ Hospital", "bo"],
+          ["Tata Memorial Hospital", "b"]
+        ],
+        pune: [
+          ["Sassoon General Hospital", "bo"],
+          ["Jehangir Hospital", "bo"],
+          ["Ruby Hall Clinic", "bo"]
+        ]
+      },
+      "karnataka": {
+        bengaluru: [
+          ["St. John's Medical College Hospital", "bo"],
+          ["Manipal Hospital, Old Airport Road", "bo"],
+          ["Victoria Hospital", "b"],
+          ["Bowring and Lady Curzon Hospital", "b"]
+        ]
+      },
+      "tamil nadu": {
+        chennai: [
+          ["Rajiv Gandhi Government General Hospital", "bo"],
+          ["Stanley Medical College Hospital", "bo"],
+          ["Apollo Hospitals, Greams Road", "bo"]
+        ]
+      },
+      "west bengal": {
+        kolkata: [
+          ["SSKM Hospital", "bo"],
+          ["Medical College Kolkata", "b"],
+          ["NRS Medical College", "b"]
+        ]
+      },
+      "telangana": {
+        hyderabad: [
+          ["Osmania General Hospital", "bo"],
+          ["NIMS", "bo"],
+          ["Gandhi Hospital", "bo"]
+        ]
+      },
+      "chandigarh": {
+        chandigarh: [
+          ["PGIMER", "bo"],
+          ["GMCH Sector 32", "b"]
+        ]
+      },
+      "rajasthan": {
+        jaipur: [
+          ["SMS Hospital", "bo"],
+          ["Fortis Escorts Hospital", "bo"]
+        ]
+      },
+      "gujarat": {
+        ahmedabad: [
+          ["Civil Hospital Ahmedabad", "bo"],
+          ["SVP Hospital", "bo"]
+        ]
+      }
+    };
+
+    // Alternative spellings people type for cities and states
+    const ALIAS = {
+      "bangalore": "bengaluru", "new delhi": "delhi", "nct of delhi": "delhi",
+      "bombay": "mumbai", "madras": "chennai", "calcutta": "kolkata",
+      "up": "uttar pradesh", "u.p.": "uttar pradesh", "tamilnadu": "tamil nadu",
+      "bengal": "west bengal", "mh": "maharashtra", "tn": "tamil nadu",
+      "wb": "west bengal", "ka": "karnataka", "gj": "gujarat", "rj": "rajasthan", "ts": "telangana"
+    };
+
+        const own  = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
+    // lowercase, fix common spelling mistakes, apply aliases
+    const norm = s => {
+      const k = String(s || "").trim().toLowerCase().replace(/\s+/g, " ")
+        .replace(/pardesh/g, "pradesh");              // "Uttar Pardesh" -> "Uttar Pradesh"
+      return own(ALIAS, k) ? ALIAS[k] : k;
+    };
+    // same text with spaces and symbols removed, so "UttarPradesh" == "Uttar Pradesh"
+    const compact = s => norm(s).replace(/[^a-z]/g, "");
+
+    // Find hospitals in the built-in sample list using BOTH city and state.
+    // scope: "city" = that city, "state" = city not listed so show the state's hospitals, "none" = nothing
+    function findHospitals(cityRaw, stateRaw) {
+      const city = compact(cityRaw), state = compact(stateRaw);
+      const stateKey = Object.keys(HOSPITALS).find(k => compact(k) === state);
+
+      if (stateKey) {
+        const cities = HOSPITALS[stateKey];
+        const cityKey = Object.keys(cities).find(k => compact(k) === city);
+        if (cityKey) return { list: cities[cityKey], scope: "city" };
+        return { list: Object.values(cities).flat(), scope: "state" };
+      }
+      for (const s in HOSPITALS) {
+        const cityKey = Object.keys(HOSPITALS[s]).find(k => compact(k) === city);
+        if (cityKey) return { list: HOSPITALS[s][cityKey], scope: "city" };
+      }
+      return { list: [], scope: "none" };
+    }
+
+    // List of hospital names as small rows (used on the donor profile page)
+    const hospList = arr => arr.length
+      ? arr.map(h => `<div class="q">${esc(h)}</div>`).join("")
+      : "<p>None chosen yet.</p>";
+
+    /* =========================================================
+       4. SHARED UI PIECES
+       ========================================================= */
+    
+    // Small line icons (used on the registration page)
+const svg = p => `<svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${p}</svg>`;
+const ICON = {
+  user:  svg('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
+  cal:   svg('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
+  phone: svg('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>'),
+  mail:  svg('<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/>'),
+  lock:  svg('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'),
+  drop:  svg('<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>'),
+  heart: svg('<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>'),
+  users: svg('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>')
+};
+    const HEART = `<svg viewBox="0 0 200 190" role="img" aria-label="Heart with pulse line">
+      <path d="M100 178S12 120 12 64a46 46 0 0 1 88-18 46 46 0 0 1 88 18c0 56-88 114-88 114z" fill="#D7192D"/>
+      <path d="M30 92h42l14-30 28 62 16-34h40" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+
+    // Sidebar: `on` = active link, `items` = [href, label, icon]
+    const SB = (on, items) => `
+      <aside class="side">
+        <a class="logo" href="#/" style="color:#fff">♥ LifeLink</a>
+        ${items.map(([href, label, icon]) => `
+          <a href="${href}" class="${on === href ? "on" : ""}"><span aria-hidden="true">${icon}</span>${label}</a>`).join("")}
+        <div class="sp"></div>
+        <a href="#/">⎋ Logout</a>
+      </aside>`;
+
+    // Hospital sidebar
+    const HSB = on => SB(on, [
+      ["#/hospital",          "Dashboard",             "▦"],
+      ["#/hospital/create",   "Create Request",  "＋"],
+      ["#/hospital/donors",   "Donor Search",          "⌕"],
+      ["#/radar",             "Radar",                 "◎"],
+      ["#/hospital/requests", "My Requests",           "☰"],
+      ["#/organ",             "Organ Information",     "♡"]
+    ]);
+
+     const requestsTable = (actions = false) => {
+  const n = savedReqs().length;     // your own requests come first in the list
+  return `
+  <div class="ov"><table>
+    <tr><th>Type</th><th>Group</th><th>Units</th><th>Location</th><th>Urgency</th><th>Status</th>${actions ? "<th>Action</th>" : ""}</tr>
+    ${allReqs().map((r, i) => `
+      <tr>
+        <td>${esc(r.type)}</td>
+        <td>${esc(r.group)}${r.bg ? " · " + esc(r.bg) : ""}</td>
+        <td>${esc(r.units)}</td>
+        <td>${esc(r.loc)}</td>
+        <td>${tag(r.urgency)}</td>
+        <td>${tag(r.status)}</td>
+        ${actions ? `<td style="white-space:nowrap">${i < n
+          ? `${r.status !== "Completed" ? `<button class="btn dk sm" data-find="${i}">Find donors</button> <button class="btn o sm" data-done="${i}">Mark completed</button> ` : ""}<button class="btn o sm" data-del="${i}">Remove</button>`
+          : `<span style="color:var(--mut);font-size:12px">Sample</span>`}</td>` : ""}
+      </tr>`).join("")}
+  </table></div>`;
+};
+
+    // Hospital pickers shown on registration step 3 (blood + organ)
+    // ---------- Live nearby-hospital search (OpenStreetMap, free, no API key) ----------
+const GEO_CACHE = {};
+const toRad = d => d * Math.PI / 180;
+const distKm = (a, b, c, d) => {
+  const dLat = toRad(c - a), dLon = toRad(d - b);
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a)) * Math.cos(toRad(c)) * Math.sin(dLon / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(x));
+};
+
+// city + state -> coordinates -> hospitals around them, nearest first
+function setupLocation(D) {
+  const st = $("#st"), c = $("#c"), co = $("#co");
+
+  // Rebuild the city list for the chosen state
+  const fillCities = selected => {
+    const list = [...(INDIA[st.value] || [])];
+    if (selected && !list.includes(selected)) list.push(selected);   // a city the user typed in
+    c.innerHTML = `<option value="">${st.value ? "Select city" : "Select state first"}</option>` +
+      list.map(x => `<option>${esc(x)}</option>`).join("") +
+      (st.value ? `<option value="__other">Other city (type it)</option>` : "");
+    c.value = selected || "";
+    co.style.display = "none";
+  };
+
+  st.onchange = () => { fillCities(""); hosp(D); };
+
+  c.onchange = () => {
+    if (c.value === "__other") { co.style.display = "block"; co.focus(); return; }
+    co.style.display = "none";
+    hosp(D);
+  };
+
+  // Typed city: add it to the dropdown, select it, then search
+  co.onchange = () => {
+    const name = co.value.trim();
+    if (name.length < 2) return;
+    fillCities(name);
+    co.value = "";
+    hosp(D);
+  };
+
+  fillCities(D.c && D.c !== "__other" ? D.c : "");   // restore when the user comes back to this step
+  hosp(D);
+}
+      // ---------- Organ checklist on the organ donor's step 2 ----------
+function setupOrgans(D) {
+  D.organList = D.organList || [];
+  const box = $("#og"), count = $("#oc");
+  const showCount = () => count.textContent = D.organList.length ? "(" + D.organList.length + " selected)" : "";
+
+  box.innerHTML = Object.entries(ORGANS).map(([title, names]) => `
+    <p style="font-size:12px;font-weight:700;color:var(--mut);margin:8px 0 2px">${title}</p>
+    ${names.map(n => `
+      <label style="font-weight:400;display:flex;gap:8px;align-items:center;margin:6px 0">
+        <input type="checkbox" value="${esc(n)}" style="width:auto;min-height:0" ${D.organList.includes(n) ? "checked" : ""}> ${esc(n)}
+      </label>`).join("")}`).join("");
+
+  box.onchange = e => {
+    const t = e.target;
+    D.organList = t.checked ? [...new Set([...D.organList, t.value])] : D.organList.filter(x => x !== t.value);
+    showCount();
+  };
+  showCount();
+}
+
+    async function fetchNearby(city, state) {
+      const key = norm(city) + "|" + norm(state);
+      if (GEO_CACHE[key]) return GEO_CACHE[key];
+
+      // 1. city -> coordinates (Open-Meteo geocoding: free, no key)
+      const g = await fetch("https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&format=json&countryCode=IN&name=" +
+                            encodeURIComponent(city));
+      const res = (await g.json()).results || [];
+
+
+      // ---------- State -> City dropdowns on registration step 3 ----------
+
+      if (!res.length) throw new Error("City not found");
+      const want = compact(state);
+      const place = res.find(p => compact(p.admin1 || "") === want) || res[0];   // prefer the match inside the entered state
+      const lat = place.latitude, lon = place.longitude;
+
+      // 2. hospitals around those coordinates (Overpass, with a backup server)
+      const SERVERS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+      let items = [];
+      for (const radius of [10000, 25000]) {          // try 10 km, then 25 km
+        const q = `[out:json][timeout:25];(nwr["amenity"="hospital"](around:${radius},${lat},${lon});nwr["healthcare"="blood_donation"](around:${radius},${lat},${lon}););out center tags 100;`;
+        let data = null;
+        for (const url of SERVERS) {
+          try {
+            const r = await fetch(url, { method: "POST", body: "data=" + encodeURIComponent(q) });
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            data = await r.json();
+            break;
+          } catch (e) { console.warn("Overpass failed:", url, e); }
+        }
+        if (!data) throw new Error("Hospital server not reachable");
+
+        const seen = new Set();
+        items = data.elements.map(el => {
+          const t = el.tags || {};
+          const la = el.lat ?? (el.center && el.center.lat), lo = el.lon ?? (el.center && el.center.lon);
+          return {
+            name: (t["name:en"] || t.name || "").trim(),
+            km: la == null ? null : distKm(lat, lon, la, lo),
+            centre: t.healthcare === "blood_donation"      // dedicated blood donation centre
+          };
+        }).filter(h => {
+          const k = h.name.toLowerCase();
+          if (!h.name || seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        }).sort((a, b) => (a.km ?? 999) - (b.km ?? 999));
+        if (items.length >= 5) break;
+      }
+      GEO_CACHE[key] = items;
+      return items;
+    }
+
+// ---------- Hospital pickers shown on registration step 3 (blood + organ) ----------
+let HOSP_VIEW = null, hospTimer, hospSeq = 0;
+
+// Draw the two checkbox groups from HOSP_VIEW
+function renderHosp(D) {
+  const box = $("#hs");
+  if (!box || !HOSP_VIEW) return;
+  const { blood, organ, note, credit } = HOSP_VIEW;
+
+  const group = (title, help, key, list, otherId) => {
+    const extra = D[key].filter(n => !list.some(h => h.name === n)).map(n => ({ name: n, km: null }));  // hospitals the user typed in
+    const all = [...list, ...extra];
+    return `
+      <div class="hgrp">
+        <h4>${title}</h4>
+        <p style="font-size:12px;color:var(--mut);margin:0 0 6px">${help}</p>
+        ${all.map(h => `
+          <label style="font-weight:400;display:flex;gap:8px;align-items:center;margin:6px 0">
+            <input type="checkbox" data-t="${key}" style="width:auto;min-height:0" value="${esc(h.name)}" ${D[key].includes(h.name) ? "checked" : ""}>
+            <span>${esc(h.name)}${h.km != null ? ` <small style="color:var(--mut)">· ${h.km.toFixed(1)} km</small>` : ""}</span>
+          </label>`).join("") || `<p style="font-size:13px;margin:0 0 6px">None found. Add one below.</p>`}
+        <label for="${otherId}">Other hospital (optional)</label>
+        <input id="${otherId}" placeholder="Hospital name">
+      </div>`;
+  };
+
+        box.innerHTML = `
+        <p style="font-size:13px;color:var(--mut);margin:14px 0 0">${note}</p>
+        ${D.type === "organ"
+          ? group("Hospitals for organ donation", "Only hospitals registered as transplant centres can retrieve or transplant organs, so check with NOTTO/SOTTO or the hospital. Choosing one only records your interest.", "organ", organ, "oho")
+          : group("Hospitals for blood donation", "Nearby hospitals and blood donation centres.", "blood", blood, "ohb")}
+        ${credit ? '<p style="font-size:11px;color:var(--mut);margin:0">Hospital data © OpenStreetMap contributors</p>' : ""}`;
+
+  box.onchange = e => {
+    const t = e.target;
+    if (t.type === "checkbox") {
+      const key = t.dataset.t;
+      D[key] = t.checked ? [...new Set([...D[key], t.value])] : D[key].filter(x => x !== t.value);
+    } else if ((t.id === "ohb" || t.id === "oho") && t.value.trim()) {
+      const key  = t.id === "ohb" ? "blood" : "organ";
+      const name = t.value.trim().slice(0, 80);
+      D[key] = [...new Set([...D[key], name])];
+      toast("Added " + name);
+      renderHosp(D);
+    }
+  };
+}
+
+// Called whenever city or state changes (waits 0.7 s after typing stops)
+function hosp(D) {
+  const box = $("#hs");
+  if (!box) return;
+  D.blood = D.blood || [];
+  D.organ = D.organ || [];
+
+  const city  = ($("#c").value  || "").trim();
+  const state = ($("#st").value || "").trim();
+
+  clearTimeout(hospTimer);
+  const seq = ++hospSeq;
+  if (city.length < 3 || state.length < 2) { HOSP_VIEW = null; box.innerHTML = ""; return; }
+
+  box.innerHTML = `<p style="font-size:13px;color:var(--mut);margin:14px 0 0">Searching hospitals near ${esc(city)}, ${esc(state)}…</p>`;
+
+  hospTimer = setTimeout(async () => {
+    let view;
+    try {
+      const items = await fetchNearby(city, state);
+      if (!items.length) throw new Error("none");
+      view = {
+        blood: items.slice(0, 12),
+        organ: items.filter(h => !h.centre).slice(0, 10),
+        note: `Nearest hospitals to ${esc(city)}, ${esc(state)}, sorted by distance from the city centre. Confirm with the hospital before you visit.`,
+        credit: true
+      };
+    } catch (e) {
+      // Offline or nothing found: fall back to the built-in sample list
+      const { list, scope } = findHospitals(city, state);
+      view = {
+        blood: list.filter(h => h[1].includes("b")).map(h => ({ name: h[0], km: null })),
+        organ: list.filter(h => h[1].includes("o")).map(h => ({ name: h[0], km: null })),
+        note: scope === "none"
+          ? "Could not load nearby hospitals (check your internet connection). Add the hospital where you would donate."
+          : "Live search is unavailable, so this is a sample list. Confirm with the hospital before you visit.",
+        credit: false
+      };
+    }
+    if (seq !== hospSeq || $("#hs") !== box) return;   // user kept typing or left this step
+    HOSP_VIEW = view;
+    renderHosp(D);
+  }, 700);
+}
+
+    /* =========================================================
+       5. PAGES
+       Each function returns an HTML string. Event handlers are
+       attached with setTimeout so they run after the HTML is in
+       the DOM.
+       ========================================================= */
+
+    // ---------- Live radar helpers ----------
+const GEO_PT = {};
+
+// city + state -> {lat, lon} (Open-Meteo geocoding: free, no key)
+async function cityPoint(city, state) {
+  const key = compact(city) + "|" + compact(state);
+  if (GEO_PT[key]) return GEO_PT[key];
+  const r = await fetch("https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&format=json&countryCode=IN&name=" + encodeURIComponent(city));
+  const res = (await r.json()).results || [];
+  if (!res.length) throw new Error("City not found");
+  const want = compact(state);
+  const p = res.find(x => compact(x.admin1 || "") === want) || res[0];   // prefer the match inside the chosen state
+  return GEO_PT[key] = { lat: p.latitude, lon: p.longitude };
+}
+
+// compass direction from point 1 to point 2, in degrees (0 = north)
+const bearingDeg = (a, b, c, d) => {
+  const y = Math.sin(toRad(d - b)) * Math.cos(toRad(c));
+  const x = Math.cos(toRad(a)) * Math.sin(toRad(c)) - Math.sin(toRad(a)) * Math.cos(toRad(c)) * Math.cos(toRad(d - b));
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+};
+const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+const compass = deg => COMPASS[Math.round(deg / 45) % 8];
+
+// a fixed number from 0 to 1 made from a text, so a donor always lands on the same spot
+const hash01 = s => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return (h % 1000) / 1000; };
+
+// Fictional donors for the demo (distance and direction from the centre of the radar)
+const RADAR_SAMPLE = [
+  { id: "r1", n: "Rahul S.", type: "Blood", g: "B+",  km: 7.5,  deg: 38,  av: "Today",         organs: [] },
+  { id: "r2", n: "Priya S.", type: "Blood", g: "O+",  km: 9.8,  deg: 112, av: "Tomorrow",      organs: [] },
+  { id: "r3", n: "Amit V.",  type: "Blood", g: "O-",  km: 21.5, deg: 238, av: "Today",         organs: [] },
+  { id: "r4", n: "Neha G.",  type: "Blood", g: "AB-", km: 18.2, deg: 252, av: "Within 2 days", organs: [] },
+  { id: "r5", n: "Karan M.", type: "Blood", g: "A+",  km: 14.6, deg: 322, av: "Today",         organs: [] },
+  { id: "r6", n: "Zoya A.",  type: "Blood", g: "B-",  km: 11.0, deg: 188, av: "Tomorrow",      organs: [] },
+  { id: "r7", n: "Meera K.", type: "Organ", g: "B+",  km: 8.4,  deg: 70,  av: "Within 2 days", organs: ["Kidney", "Corneas (eyes)"] },
+  { id: "r8", n: "Arjun T.", type: "Organ", g: "O+",  km: 16.9, deg: 205, av: "Today",         organs: ["Part of liver", "Kidney"] },
+  { id: "r9", n: "Sana R.",  type: "Organ", g: "A+",  km: 29.0, deg: 295, av: "Tomorrow",      organs: ["Corneas (eyes)", "Skin"] }
+].map(d => ({ ...d, sample: true }));
+
+    const P = {
+
+      /* ---------- LOGIN (email one-time code) ---------- */
+      login: () => {
+        let otp, email, role, issuedAt, tries, lastSent = 0;
+
+        setTimeout(() => {
+          const box = $("#lg");
+
+          // Step A: ask for email
+          const ask = () => {
+            box.innerHTML = `
+              <h2 style="margin:0 0 4px">Login to your account</h2>
+              <p style="color:var(--mut);margin:0">We'll email you a one-time code.</p>
+              <label for="r">I am a</label>
+              <select id="r">
+                <option value="donor">Donor</option>
+                <option value="hospital">Hospital representative</option>
+              </select>
+              <label for="em">Email</label>
+              <input id="em" type="email" autocomplete="email" placeholder="you@gmail.com">
+              <div class="er" id="er" role="alert"></div>
+              <button class="btn dk" id="go" style="width:100%">Send code</button>`;
+
+            $("#go").onclick = async () => {
+              email = $("#em").value.trim();
+              if (!/^\S+@\S+\.\S+$/.test(email)) { $("#er").textContent = "Enter a valid email address."; return; }
+              if ($("#r").value === "donor" && !registeredDonors().some(d => String(d.email).toLowerCase() === email.toLowerCase())) {
+               $("#er").textContent = "No donor account found for this email. Register as a donor first.";
+               return;
+              }
+              if (Date.now() - lastSent < 30000) { $("#er").textContent = "Please wait 30 seconds before asking for another code."; return; }
+
+              lastSent = Date.now();
+              role = $("#r").value;
+              otp = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
+              issuedAt = Date.now();
+              tries = 0;
+              
+              if (CFG.KEY && !window.emailjs) {
+              lastSent = 0;
+              $("#er").textContent = "Email service could not load. Check your internet and try again.";
+              return;
+              }
+
+              let sent = false;
+              if (CFG.KEY && window.emailjs) {
+                $("#go").disabled = true;
+                try {
+                  emailjs.init({ publicKey: CFG.KEY });
+                  await emailjs.send(CFG.SERVICE, CFG.TEMPLATE, { to_email: email, otp_code: otp });
+                  sent = true;
+                } catch (e) {
+                  $("#go").disabled = false;
+                  $("#er").textContent = "The email could not be sent. Check the EmailJS settings and try again.";
+                  return;
+                }
+              }
+              verify(sent);
+            };
+          };
+
+          // Step B: enter the code
+          const verify = sent => {
+            box.innerHTML = `
+              <h2 style="margin:0 0 4px">Enter your code</h2>
+              <p style="color:var(--mut);margin:0">${
+                sent ? "We sent a 6-digit code to " + esc(email) + ". It expires in 5 minutes."
+                     : "Email sending isn't set up on this page yet, so here is your code for the demo:"}</p>
+              ${sent ? "" : `<div class="urg" style="text-align:center;font-size:28px;font-weight:800;letter-spacing:6px">${otp}</div>`}
+              <label for="cd">6-digit code</label>
+              <input id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+              <div class="er" id="er" role="alert"></div>
+              <button class="btn dk" id="vf" style="width:100%">Verify and log in</button>
+              <p><a href="#/login" id="bk2" style="color:var(--red);font-weight:700;font-size:13px">Use a different email</a></p>`;
+
+            $("#bk2").onclick = e => { e.preventDefault(); ask(); };
+
+            $("#vf").onclick = () => {
+              if (Date.now() - issuedAt > 300000) { $("#er").textContent = "This code has expired. Request a new one."; return; }
+              if (++tries > 5)                    { $("#er").textContent = "Too many attempts. Request a new code."; return; }
+              if ($("#cd").value.trim() !== otp)  { $("#er").textContent = "That code is incorrect."; return; }
+
+              try { sessionStorage.setItem("ll_user", JSON.stringify({ email, role })); } catch (e) {}
+              toast("Logged in");
+              location.hash = role === "hospital" ? "#/hospital" : "#/me";
+            };
+          };
+
+          ask();
+        });
+
+        return `
+  <section class="login">
+    <div class="login-left">
+      <video class="login-video" autoplay muted loop playsinline preload="auto"
+             poster="login-poster.jpg" aria-hidden="true">
+        <source src="login-bg.mp4" type="video/mp4">
+      </video>
+
+      <div class="login-logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#E11D2E"/>
+          <path d="M5 11h4l1.5-3 3 6 1.5-3h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        LifeLink
+      </div>
+
+      <h2>Welcome Back</h2>
+      <p>Continue your journey to save lives</p>
+
+      <div class="lf"><span class="ic" aria-hidden="true">♡</span><div><b>Donor</b><small>Give the gift of life</small></div></div>
+      <div class="lf"><span class="ic" aria-hidden="true">▣</span><div><b>Hospital</b><small>Manage requests &amp; support</small></div></div>
+
+      <div class="login-quote">“The best way to find yourself is to lose yourself in the service of others.”<small>– Mahatma Gandhi</small></div>
+    </div>
+
+    <div class="login-right"><div id="lg"></div></div>
+  </section>`;
+      },
+
+            /* ---------- DONOR PROFILE (after login) ---------- */
+            me: () => {
+        let user = null;
+        try { user = JSON.parse(sessionStorage.getItem("ll_user") || "null"); } catch (e) {}
+        if (!user) { setTimeout(() => location.hash = "#/login"); return ""; }
+
+        const mine = registeredDonors().filter(d => String(d.email).toLowerCase() === user.email.toLowerCase());
+        const cons = contacts();
+
+        setTimeout(() => {
+          $("#lo").onclick = () => {
+            try { sessionStorage.removeItem("ll_user"); } catch (e) {}
+            location.hash = "#/";
+          };
+
+          // Available / not available toggle
+          document.querySelectorAll("[data-av]").forEach(b => b.onclick = () => {
+            const all = registeredDonors();
+            const d = all.find(x => x.id === b.dataset.av);
+            if (!d) return;
+            d.av = d.av === false;            // flip
+            saveDonors(all);
+            toast(d.av ? "You are now available" : "You are now marked as not available");
+            route();
+          });
+
+          // Accept / Decline a hospital's contact request
+          document.querySelectorAll("[data-ans]").forEach(b => b.onclick = () => {
+            const list = contacts();
+            const c = list.find(x => x.id === b.dataset.id);
+            if (!c) return;
+            c.status = b.dataset.ans;         // "Accepted" or "Declined"
+            saveContacts(list);
+            toast(c.status === "Accepted" ? "Accepted. The hospital can now see your contact details." : "Request declined");
+            route();
+          });
+        });
+
+        const reqsFor = d => {
+          const l = cons.filter(c => c.donorId === d.id);
+          return l.length ? l.map(c => `
+            <div class="q" style="flex-wrap:wrap;gap:8px">
+              <span>${esc(c.hospital)} wants to contact you <small style="color:var(--mut)">· ${esc(c.status)}</small></span>
+              ${c.status === "Pending" ? `<span>
+                <button class="btn dk sm" data-ans="Accepted" data-id="${esc(c.id)}">Accept</button>
+                <button class="btn o sm" data-ans="Declined" data-id="${esc(c.id)}">Decline</button></span>` : ""}
+            </div>`).join("") : "<p>No contact requests yet.</p>";
+        };
+
+        // One block per registration (blood and/or organ)
+        const profile = d => `
+          <h3>${d.type === "organ" ? "Organ donor" : "Blood donor"}</h3>
+          <div class="q">Blood group<b>${esc(d.bg)}</b></div>
+          <div class="q">Location<b style="font-size:15px">${esc(d.city)}, ${esc(d.state)}</b></div>
+          <div class="q" style="flex-wrap:wrap;gap:8px">Availability
+            <span><span class="tag ${d.av === false ? "y" : ""}">${d.av === false ? "Not available" : "Available"}</span>
+            <button class="btn o sm" data-av="${esc(d.id)}">${d.av === false ? "Make me available" : "Mark as not available"}</button></span>
+          </div>
+          ${d.type === "organ" ? `
+            <h3>Organs you are willing to donate</h3>
+            ${hospList(d.organs || [])}
+            <h3>Transplant hospitals you chose</h3>
+            ${hospList(d.organ || [])}` : `
+            <h3>Hospitals for blood donation</h3>
+            ${hospList(d.blood || [])}`}
+          <h3>Contact requests</h3>
+          ${reqsFor(d)}`;
+
+        return `
+          <div class="wrap"><div class="card" style="max-width:640px;margin:auto">
+            <h2 style="margin-top:0">${mine.length ? "Welcome, " + esc(String(mine[0].name).split(" ")[0]) : "Welcome"}</h2>
+            <p style="color:var(--mut)">Signed in as ${esc(user.email)}</p>
+            ${mine.length ? mine.map(profile).join("") : `<p>No donor profile found for this email. <a href="#/register" style="color:var(--red);font-weight:700">Register as a donor</a> using the same email.</p>`}
+            <button class="btn o" id="lo">Log out</button>
+          </div></div>`;
+      },
+
+            /* ---------- HOME ---------- */
+      home: () => `
+        <section class="hero2">
+          <video class="hero-video" autoplay muted loop playsinline preload="auto"
+         poster="lifelink-poster.jpg" aria-hidden="true">
+          <source src="lifelink-hero.mp4" type="video/mp4">
+        </video>
+          <div>
+            <h1>Because <b>Every Life</b> Matters</h1>
+            <p>LifeLink connects donors, patients and hospitals to save lives through blood and organ donation information.</p>
+            <div class="cta">
+              <a class="btn" href="#/register">Become a Donor</a>
+              <a class="btn ghost" href="#/hospital/create">Request a Donor</a>
+              <a class="btn" href="#/radar">Explore Radar ⌖</a>
+            </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="statbar">
+          <div><span class="ic">♦</span><div><b>10,000+</b><span>Blood Donors (sample)</span></div></div>
+          <div><span class="ic">♥</span><div><b>2,500+</b><span>Lives Saved (sample)</span></div></div>
+          <div><span class="ic">▣</span><div><b>150+</b><span>Partner Hospitals (sample)</span></div></div>
+        </div>
+
+        <section class="sec svc" id="about">
+          <div class="svc-head">
+            <h2>Our Services</h2>
+            <p>Comprehensive support for blood and organ donation</p>
+          </div>
+          <div class="g3">
+            <div class="card"><span class="ic">♦</span><h3>Blood Donation</h3><p>Register as a donor and help save lives.</p><a class="more" href="#/register/blood">Learn More →</a></div>
+            <div class="card"><span class="ic">♡</span><h3>Organ Donation</h3><p>Give the gift of life beyond your lifetime.</p><a class="more" href="#/register/organ">Learn More →</a></div>
+            <div class="card"><span class="ic">▣</span><h3>Find Nearby Hospitals</h3><p>Locate trusted hospitals near you.</p><a class="more" href="#/register/blood">Learn More →</a></div>
+            <div class="card"><span class="ic">▦</span><h3>Hospital Dashboard</h3><p>Manage requests and connect with donors.</p><a class="more" href="#/hospital">Learn More →</a></div>
+          </div>
+        </section>
+
+        <div class="banner">
+          <h2>Your Kindness<br>Can Save Lives</h2>
+          <p>A small act of generosity can make a huge difference. Be a part of something bigger.</p>
+          <a class="btn" href="#/register">Register Now</a>
+        </div>
+
+        <section class="sec" id="resources" style="background:var(--card)">
+          <h2>Blood donation awareness</h2>
+          <p>Eligibility is always decided by a blood bank, never by this website.</p>
+          <div class="g3">
+            <div class="card"><h3>Before you donate</h3><p>Eat well, drink water and carry photo ID to the donation centre.</p></div>
+            <div class="card"><h3>Blood vs organ donation</h3><p>Blood is donated regularly while alive. Organ donation follows legal consent and transplant networks.</p></div>
+            <div class="card"><h3>Questions</h3><p>Ask your local blood bank about eligibility, waiting periods and safety.</p></div>
+          </div>
+        </section>`,
+
+
+      /* ---------- DONOR REGISTRATION (5-step wizard) ---------- */
+            /* ---------- DONOR REGISTRATION: choose blood or organ ---------- */
+      register: () => `
+        <div class="wrap"><div style="max-width:760px;margin:auto">
+          <h2 style="margin:0 0 6px">Register as a donor</h2>
+          <p style="color:var(--mut);margin:0 0 20px">Blood and organ donation are separate. Choose one. You can register for both.</p>
+          <div class="g3">
+            <div class="card">
+              <h3>Blood donor</h3>
+              <p>Donate blood regularly. You see nearby hospitals and blood banks.</p>
+              <a class="btn dk" href="#/register/blood" style="margin-top:14px">Register as blood donor →</a>
+            </div>
+            <div class="card">
+              <h3>Organ donor</h3>
+              <p>Record your interest in organ donation. You choose organs and see nearby transplant hospitals.</p>
+              <a class="btn dk" href="#/register/organ" style="margin-top:14px">Register as organ donor →</a>
+            </div>
+          </div>
+        </div></div>`,
+      regBlood: () => P.wizard("blood"),
+      regOrgan: () => P.wizard("organ"),
+
+      /* ---------- DONOR REGISTRATION WIZARD (type = "blood" or "organ") ---------- */
+      wizard: type => {
+        let step = 1;
+        const D = { type };   // answers collected across steps
+
+        setTimeout(() => {
+          const STEPS = ["Personal Information", "Donation Details", "Location & Availability", "Medical Information", "Consent"];
+
+          // Form fields for each step
+          const FIELDS = {
+                        1: `<label for="a">Full Name *</label>
+                <div class="fld"><span class="fi">${ICON.user}</span><input id="a" placeholder="Enter your full name"></div>
+                <div class="f2">
+                  <div><label for="d">Date of Birth *</label><div class="fld"><span class="fi">${ICON.cal}</span><input id="d" type="date"></div></div>
+                  <div><label for="p">Phone Number *</label><div class="fld"><span class="fi">${ICON.phone}</span><input id="p" value="+91 " inputmode="tel"></div></div>
+                </div>
+                <label for="e">Email Address *</label>
+                <div class="fld"><span class="fi">${ICON.mail}</span><input id="e" type="email" placeholder="Enter your email"></div>`,
+
+            2: type === "organ"
+              ? `<label for="b">Blood Group *</label>
+                 <select id="b"><option value="">Select</option>${bloodOptions}</select>
+                 <label>Organs you are willing to donate * <span id="oc" style="font-weight:400;color:var(--mut)"></span></label>
+                 <div id="og" class="hgrp" style="max-height:260px;overflow-y:auto;margin-top:0"></div>
+                 <p style="color:var(--mut);font-size:12px">This form only records your interest. Living donation is allowed only under the transplant law and needs approval. Donation after death needs your family's consent.</p>`
+              : `<label for="b">Blood Group *</label>
+                 <select id="b"><option value="">Select</option>${bloodOptions}</select>
+                 <label for="l">Last donation (optional)</label>
+                 <input id="l" type="date">`,
+
+            3: `<div class="f2">
+                 <div><label for="st">State *</label><select id="st"><option value="">Select state</option>${stateOptions}</select></div>
+                  <div><label for="c">City *</label><select id="c"><option value="">Select state first</option></select></div>
+                </div>
+                <input id="co" placeholder="Type your city name, then press Enter or click away" style="display:none;margin-top:8px">
+                <div id="hs" aria-live="polite"></div>
+                <button type="button" class="btn o sm" id="gpsd" style="margin-top:12px">⌖ Use my current location (optional)</button>
+                <span id="gpst" style="font-size:12px;color:var(--mut);margin-left:8px"></span>
+                <p style="font-size:12px;color:var(--mut)">Hospitals see how far you are. Only an approximate position is shown, never your address.</p>
+                <label for="av">Availability</label>
+                <select id="av">
+                  <option>Available to be contacted</option>
+                  <option>Not available right now</option>
+                </select>`,
+
+            4: `<label for="m">Accessibility or contact preferences (optional)</label>
+                <textarea id="m" rows="3" placeholder="e.g. prefers calls after 6 pm"></textarea>
+                <p style="color:var(--mut);font-size:13px">Please don't enter medical records. Registering does not confirm medical eligibility.</p>`,
+
+            5: `<label><input type="checkbox" id="k1" style="width:auto;min-height:0"> I consent to LifeLink storing my registration details.</label>
+                <label><input type="checkbox" id="k2" style="width:auto;min-height:0"> I consent to share my contact details with hospitals only after I accept a request.</label>
+                <label><input type="checkbox" id="k3" style="width:auto;min-height:0"> I accept the Privacy Policy and Terms. I can withdraw consent at any time.</label>`
+          };
+
+          // Validate the current step; returns an error message or ""
+          const validate = () => {
+            const v = id => ($("#" + id) || {}).value || "";
+            if (step === 1) {
+              if (v("a").trim().length < 2)                          return "Enter your full name.";
+              if (!v("d"))                                           return "Enter your date of birth.";
+              if (!/^\+91[6-9]\d{9}$/.test(v("p").replace(/[\s-]/g, ""))) return "Enter a valid 10-digit mobile number after +91 (it must start with 6, 7, 8 or 9).";
+              if (!/^\S+@\S+\.\S+$/.test(v("e")))                    return "Enter a valid email address.";
+            }
+            if (step === 2 && !v("b"))                               return "Choose your blood group.";
+            if (step === 2 && type === "organ" && !(D.organList || []).length) return "Choose at least one organ.";
+            if (step === 3 && (!v("c").trim() || v("c") === "__other" || !v("st").trim())) return "Choose your state and city.";
+            if (step === 5 && !($("#k1").checked && $("#k2").checked && $("#k3").checked))
+                                                                     return "Tick all three consent boxes to register.";
+            return "";
+          };
+
+          // Final screen after registering
+          const showDone = () => {
+            try {
+            const email = String(D.e || "").trim().toLowerCase();
+          const donor = {
+          id: "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          type: D.type, name: D.a, email, phone: D.p || "",
+          bg: D.b, city: D.c, state: D.st,
+          blood: D.blood || [], organ: D.organ || [], organs: D.organList || [],
+          lat: D.lat ?? null, lon: D.lon ?? null,
+          av: D.av !== "Not available right now"
+           };
+          // same email + same type registering again replaces the old entry
+        const others = registeredDonors().filter(x => !(x.type === donor.type && String(x.email).toLowerCase() === email));
+        saveDonors([donor, ...others]);
+        } catch (e) {}
+            $("#reg").innerHTML = `
+              <div class="card" style="grid-column:1/-1;text-align:center;padding:40px">
+                <div class="ic" style="margin:auto auto 14px;width:64px;height:64px">✓</div>
+                <h2>You're registered</h2>
+                <p style="color:var(--mut)">Thank you. You can change your availability or withdraw consent at any time. Your details are saved in this browser for the demo.</p>
+                <a class="btn dk" href="#/login">Log in with your email</a>
+              </div>`;
+          };
+
+          const draw = () => {
+                        $("#reg").innerHTML = `
+              <div class="rh">
+                <span class="rh-ic">${type === "organ" ? ICON.heart : ICON.drop}</span>
+                <div>
+                  <h2>${type === "organ" ? "Organ" : "Blood"} Donor Registration</h2>
+                  <p>Join the LifeLink community and be part of someone's second chance.</p>
+                </div>
+              </div>
+
+              <ol class="hstp">
+                ${STEPS.map((name, i) => `
+                  <li class="${i + 1 === step ? "on" : i + 1 < step ? "dn" : ""}">
+                    <i>${i + 1 < step ? "✓" : i + 1}</i><span>${name}</span>
+                  </li>`).join("")}
+              </ol>
+
+              <h3 class="rstep">${STEPS[step - 1]}</h3>
+              ${FIELDS[step]}
+              <div class="er" id="er" role="alert"></div>
+              <div class="cta" style="margin:8px 0 0">
+                ${step > 1 ? '<button class="btn o" id="bk">Back</button>' : ""}
+                <button class="btn dk" id="nx" style="flex:1">${step === 5 ? "Complete registration" : "Next →"}</button>
+              </div>
+              <p class="safe">${ICON.lock} Your details are saved only in this browser for the demo.</p>`;
+
+            // Restore previously typed values
+            document.querySelectorAll("#reg input, #reg select, #reg textarea").forEach(el => {
+              if (D[el.id] !== undefined && el.type !== "checkbox") el.value = D[el.id];
+            });
+
+            // Step 3: hospital suggestions follow city/state
+                        // Step 3: state/city dropdowns and hospital suggestions
+            if (step === 3) setupLocation(D);
+            if (step === 3) {
+  const gs = $("#gpst");
+  if (D.lat != null) gs.textContent = "✓ Location saved";
+  $("#gpsd").onclick = () => {
+    if (!navigator.geolocation) { gs.textContent = "Not supported in this browser"; return; }
+    gs.textContent = "Getting location…";
+    navigator.geolocation.getCurrentPosition(
+      p => { D.lat = p.coords.latitude; D.lon = p.coords.longitude; gs.textContent = "✓ Location saved"; },
+      () => { gs.textContent = "Permission not given. Your city will be used."; },
+      { enableHighAccuracy: true, timeout: 10000 });
+  };
+}
+                        if (step === 2 && type === "organ") setupOrgans(D);
+
+            // Next / Complete
+            $("#nx").onclick = () => {
+              document.querySelectorAll("#reg input, #reg select, #reg textarea").forEach(el => {
+                if (el.id && el.type !== "checkbox") D[el.id] = el.value;
+              });
+
+              const error = validate();
+              if (error) { $("#er").textContent = error; return; }
+
+              if (step < 5) { step++; draw(); }
+              else showDone();
+            };
+
+            // Back
+            if ($("#bk")) $("#bk").onclick = () => { step--; draw(); };
+          };
+
+          draw();
+        });
+
+                // Text on the left half (changes for blood / organ)
+        const COPY = type === "organ" ? {
+          h: "Your Gift Can<br>Save Lives",
+          p: "Be a hero. Share your wish to donate. Give someone a second chance.",
+                    video: "lifelink-heart.mp4", poster: "lifelink-heart-poster.jpg",
+          f: [[ICON.drop,  "Save Lives",            "One donor can help many patients."],
+              [ICON.heart, "Give Hope",             "Your wish can bring hope to waiting patients."],
+              [ICON.users, "Stronger Communities",  "Together we create a healthier tomorrow."]]
+        } : {
+          h: "Your Blood<br>Can Save Lives",
+          p: "Be a hero. Donate blood. Give someone a second chance.",
+                    video: "lifelink-blood-drop.mp4", poster: "lifelink-blood-drop-poster.jpg",
+          f: [[ICON.drop,  "Save Lives",            "One donation can help up to 3 people."],
+              [ICON.heart, "Be Ready",              "Regular donors keep blood banks stocked."],
+              [ICON.users, "Stronger Communities",  "Together we create a healthier tomorrow."]]
+        };
+
+        return `
+          <div class="wrap">
+            <section class="regx">
+              <aside class="regx-left">
+                <video class="regx-art" autoplay muted loop playsinline preload="auto"
+                   poster="${COPY.poster}" aria-hidden="true">
+                  <source src="${COPY.video}" type="video/mp4">
+                </video>
+
+                <div class="regx-logo">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#E11D2E"/>
+                    <path d="M5 11h4l1.5-3 3 6 1.5-3h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  LifeLink
+                </div>
+
+                <h2>${COPY.h}</h2>
+                <p>${COPY.p}</p>
+                ${COPY.f.map(([icon, title, text]) => `
+                  <div class="rf"><span class="ic">${icon}</span><div><b>${title}</b><small>${text}</small></div></div>`).join("")}
+
+                <div class="regx-quote">“A few minutes of your time can give someone years of theirs.”<small>— Team LifeLink</small></div>
+              </aside>
+
+              <div class="regx-right" id="reg"></div>
+            </section>
+          </div>`;
+      },
+
+      /* ---------- HOSPITAL: DASHBOARD ---------- */
+      hospital: () => `
+        <div class="dash">
+          ${HSB("#/hospital")}
+          <div class="main">
+            <div class="mh"><h2>Hospital Dashboard</h2><span style="color:var(--mut)">City Care Hospital (sample)</span></div>
+
+            <div class="stats">
+              ${reqStats()
+  .map(([label, n]) => `<div class="card"><b>${n}</b><span>${label}</span></div>`).join("")}
+            </div>
+
+            <div class="two">
+              <div class="card"><h3>Recent requests</h3>${requestsTable()}</div>
+              <div>
+                <div class="urg">
+                  <h4>Urgent requests</h4>
+                 <p style="margin:0 0 8px;font-size:14px">${urgentCount()} pending requests need review first.</p>
+                  <a href="#/hospital/requests" style="color:var(--red);font-weight:700;font-size:13px">View urgent requests →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`,
+
+            /* ---------- HOSPITAL: CREATE REQUEST (choose blood or organ) ---------- */
+      create: () => `
+        <div class="dash">
+          ${HSB("#/hospital/create")}
+          <div class="main">
+            <div class="mh"><h2>Create a request</h2></div>
+            <p style="color:var(--mut);margin:0 0 20px">Blood and organ requests are separate. Choose the one you need.</p>
+            <div class="g3">
+              <div class="card">
+                <h3>Blood request</h3>
+                <p>Ask for units of a specific blood group.</p>
+                <a class="btn dk" href="#/hospital/create/blood" style="margin-top:14px">Create blood request →</a>
+              </div>
+              <div class="card">
+                <h3>Organ request</h3>
+                <p>Record the need for an organ. Allocation is done only by authorised transplant networks.</p>
+                <a class="btn dk" href="#/hospital/create/organ" style="margin-top:14px">Create organ request →</a>
+              </div>
+            </div>
+          </div>
+        </div>`,
+
+      createBlood: () => P.reqForm("blood"),
+      createOrgan: () => P.reqForm("organ"),
+
+      /* ---------- HOSPITAL: REQUEST FORM (type = "blood" or "organ") ---------- */
+      reqForm: type => {
+        const isOrgan = type === "organ";
+
+        setTimeout(() => {
+          $("#sub").onclick = () => {
+            const units = isOrgan ? 1 : +$("#u").value;
+            let error = "";
+
+            if (isOrgan && !$("#org").value)                     error = "Select the organ needed.";
+            else if (!$("#bgp").value)                           error = "Select a blood group.";
+            else if (!isOrgan && !(units >= 1 && units <= 20))   error = "Units must be between 1 and 20.";
+            else if (!$("#lc").value.trim())                     error = "Enter the hospital location.";
+            else if (!$("#ok").checked)                          error = "Confirm the request is genuine and authorised.";
+
+            $("#er").textContent = error;
+            if (error) return;
+
+            const saved = saveReq({
+              type: isOrgan ? "Organ" : "Blood",
+              group: isOrgan ? $("#org").value : $("#bgp").value,   // organ name, or blood group
+              bg: isOrgan ? $("#bgp").value : "",                   // patient's blood group (organ requests)
+              units: isOrgan ? "–" : units,
+              loc: $("#lc").value.trim().slice(0, 80),
+              urgency: $("#ug").value.split(/\s[–-]\s/)[0],
+              notes: $("#nt").value.trim().slice(0, 300),
+              status: "Pending"
+            });
+            toast(saved ? "Request submitted as pending verification" : "Could not save the request in this browser");
+            if (saved) location.hash = "#/hospital/requests";
+          };
+          $("#cn").onclick = () => location.hash = "#/hospital/create";
+        });
+
+        return `
+          <div class="dash">
+            ${HSB("#/hospital/create")}
+            <div class="main main-bg ${isOrgan ? "main-organ" : ""}">
+              <div class="mh"><h2>Create ${isOrgan ? "Organ" : "Blood"} Request</h2></div>
+              <div class="two">
+
+                <div class="card">
+                  <div class="f2">
+                    ${isOrgan ? `
+                    <div>
+                      <label for="org">Organ needed *</label>
+                      <select id="org"><option value="">Select organ</option>${ORGAN_NAMES.map(o => `<option>${esc(o)}</option>`).join("")}</select>
+                    </div>
+                    <div>
+                      <label for="bgp">Patient's blood group *</label>
+                      <select id="bgp"><option value="">Select blood group</option>${bloodOptions}</select>
+                    </div>` : `
+                    <div>
+                      <label for="bgp">Blood Group *</label>
+                      <select id="bgp"><option value="">Select blood group</option>${bloodOptions}</select>
+                    </div>
+                    <div>
+                      <label for="u">Units Required *</label>
+                      <input id="u" type="number" min="1" max="20" placeholder="Number of units">
+                    </div>`}
+                  </div>
+
+                  <label for="lc">Location *</label>
+                  <input id="lc" placeholder="Enter hospital location">
+
+                  <label for="ug">Urgency Level *</label>
+                  <select id="ug">
+                    <option>Critical – within hours</option>
+                    <option>High – within a day</option>
+                    <option>Medium – within a few days</option>
+                    <option>Low – planned</option>
+                  </select>
+
+                  <label for="nt">Additional Notes (Optional)</label>
+                  <textarea id="nt" rows="3"></textarea>
+                  ${isOrgan ? `<p style="color:var(--mut);font-size:12px;margin:6px 0 0">Do not enter the patient's name or medical records. This form only records the need. Organs are allocated only by authorised transplant networks (NOTTO/SOTTO).</p>` : ""}
+
+                  <label><input type="checkbox" id="ok" style="width:auto;min-height:0"> I confirm this request is genuine and I'm authorised to make it.</label>
+                  <div class="er" id="er" role="alert"></div>
+
+                  <div class="cta" style="margin:0">
+                    <button class="btn o" id="cn">Back</button>
+                    <button class="btn dk" id="sub">Submit Request →</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="card">
+                    <h3>Quick Overview</h3>
+                    ${reqStats()
+                      .map(([label, n]) => `<div class="q">${label}<b>${n}</b></div>`).join("")}
+                    <div class="urg">
+                    <h4>${ICON.drop} Urgent Requests</h4>
+                      <p style="margin:0;font-size:14px">Urgency sets review order only. It never overrides blood compatibility or clinical screening.</p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>`;
+      },
+
+      /* ---------- HOSPITAL: MY REQUESTS ---------- */
+
+            requests: () => {
+        setTimeout(() => {
+          // Mark completed
+                    // Find donors for this request
+          document.querySelectorAll("[data-find]").forEach(b => b.onclick = () => {
+            const r = savedReqs()[+b.dataset.find];
+            if (!r) return;
+            DONOR_PREFILL = r.type === "Organ" ? { type: "Organ", organ: r.group } : { type: "Blood", bg: r.group };
+            location.hash = "#/hospital/donors";
+          });
+          document.querySelectorAll("[data-done]").forEach(b => b.onclick = () => {
+            const list = savedReqs();
+            const i = +b.dataset.done;
+            if (!list[i]) return;
+            list[i].status = "Completed";
+            updateReqs(list);
+            toast("Request marked as completed");
+            route();
+          });
+
+          // Remove
+          document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+            if (!confirm("Remove this request? This cannot be undone.")) return;
+            const list = savedReqs();
+            list.splice(+b.dataset.del, 1);
+            updateReqs(list);
+            toast("Request removed");
+            route();
+          });
+        });
+
+        return `
+          <div class="dash">
+            ${HSB("#/hospital/requests")}
+            <div class="main">
+              <div class="mh"><h2>My Requests</h2><a class="btn dk sm" href="#/hospital/create">New request</a></div>
+              <div class="card">${requestsTable(true)}</div>
+            </div>
+          </div>`;
+      },
+
+      /* ---------- HOSPITAL: DONOR SEARCH (blood or organ) ---------- */
+            donors: () => {
+        // Fictional sample donors. Donors who register on this site are added to them.
+        const SAMPLE = [
+          { id: "s1", n: "Rahul S.", type: "Blood", g: "B+", km: "1.2 km", av: "Today",         city: "Lucknow", state: "Uttar Pradesh", m: "Strong", line: "Compatible blood group · Nearby", organs: [], at: ["King George's Medical University (KGMU)"] },
+          { id: "s2", n: "Priya S.", type: "Blood", g: "B+", km: "2.4 km", av: "Tomorrow",      city: "Lucknow", state: "Uttar Pradesh", m: "Strong", line: "Compatible blood group · Nearby", organs: [], at: ["SGPGIMS"] },
+          { id: "s3", n: "Amit V.",  type: "Blood", g: "O-", km: "3.7 km", av: "Today",         city: "Lucknow", state: "Uttar Pradesh", m: "Strong", line: "Universal donor group · Nearby",  organs: [], at: ["King George's Medical University (KGMU)"] },
+          { id: "s4", n: "Neha G.",  type: "Blood", g: "O+", km: "4.1 km", av: "Within 2 days", city: "Lucknow", state: "Uttar Pradesh", m: "Good",   line: "Compatible blood group · Nearby", organs: [], at: ["Balrampur Hospital"] },
+          { id: "s5", n: "Meera K.", type: "Organ", g: "B+", km: "2.8 km", av: "Within 2 days", city: "Lucknow", state: "Uttar Pradesh", m: "Strong", line: "Willing to donate: Kidney, Corneas (eyes)", organs: ["Kidney", "Corneas (eyes)"], at: ["SGPGIMS"] },
+          { id: "s6", n: "Arjun T.", type: "Organ", g: "O+", km: "3.5 km", av: "Today",         city: "Lucknow", state: "Uttar Pradesh", m: "Strong", line: "Willing to donate: Part of liver, Kidney", organs: ["Part of liver", "Kidney"], at: ["King George's Medical University (KGMU)"] },
+          { id: "s7", n: "Sana R.",  type: "Organ", g: "A+", km: "5.0 km", av: "Tomorrow",      city: "Lucknow", state: "Uttar Pradesh", m: "Good",   line: "Willing to donate: Corneas (eyes), Skin", organs: ["Corneas (eyes)", "Skin"], at: ["Dr. Ram Manohar Lohia Institute"] }
+        ].map(d => ({ ...d, sample: true, avail: true }));
+
+        // Registered donor -> same shape as the sample ones
+        const fromReg = d => ({
+          id: d.id, n: shortName(d.name), type: d.type === "organ" ? "Organ" : "Blood", g: d.bg, km: "",
+          av: d.av === false ? "Not available" : "Available", avail: d.av !== false,
+          city: d.city, state: d.state,
+          line: d.type === "organ" ? "Willing to donate: " + ((d.organs || []).join(", ") || "not chosen") : "Registered on LifeLink",
+          organs: d.organs || [], at: (d.type === "organ" ? d.organ : d.blood) || [],
+          phone: d.phone || "", email: d.email, sample: false
+        });
+
+        setTimeout(() => {
+          const isOrgan = () => $("#f0").value === "Organ";
+
+          // The second filter changes with the donor type
+          const fill = () => {
+            $("#f1l").textContent = isOrgan() ? "Organ needed" : "Patient's blood group";
+            $("#f1").innerHTML = isOrgan()
+              ? `<option value="">All organs</option>` + ORGAN_NAMES.map(o => `<option>${esc(o)}</option>`).join("")
+              : `<option value="">All groups</option>` + bloodOptions;
+          };
+          const fillCity = () => {
+            const cs = INDIA[$("#fst").value] || [];
+            $("#fct").innerHTML = `<option value="">${$("#fst").value ? "All cities" : "Select state first"}</option>` +
+              cs.map(c => `<option>${esc(c)}</option>`).join("");
+          };
+
+          const run = () => {
+            const organ = isOrgan(), f1 = $("#f1").value, st = $("#fst").value, ct = $("#fct").value;
+            const rank = d => d.avail === false ? 9 : ({ Today: 0, Tomorrow: 1, "Within 2 days": 2 }[d.av] ?? 0);
+
+            let rows = [...registeredDonors().map(fromReg), ...SAMPLE].filter(d => d.type === (organ ? "Organ" : "Blood"));
+            if (st) rows = rows.filter(d => compact(d.state) === compact(st));
+            if (ct) rows = rows.filter(d => compact(d.city) === compact(ct));
+            if ($("#fa").checked) rows = rows.filter(d => d.avail !== false);
+            if (f1) rows = organ ? rows.filter(d => d.organs.includes(f1))
+                                 : rows.filter(d => (CAN_GIVE[d.g] || []).includes(f1));   // donor can give to this patient
+
+            // Match strength: same group / chosen organ = Strong, other compatible group = Good
+            rows = rows.map(d => ({ ...d, m: f1 ? (organ || d.g === f1 ? "Strong" : "Good") : (d.m || "Good") }));
+
+            const s = $("#f3").value;
+            rows.sort(s === "name" ? (a, b) => a.n.localeCompare(b.n)
+                    : s === "soon" ? (a, b) => rank(a) - rank(b)
+                    : (a, b) => (a.m === "Strong" ? 0 : 1) - (b.m === "Strong" ? 0 : 1) || rank(a) - rank(b));
+
+            $("#cnt").textContent = rows.length
+              ? `We found ${rows.length} potential ${organ ? "organ" : "blood"} donor${rows.length > 1 ? "s" : ""}.`
+              : "No donors match this search.";
+
+            const cons = contacts();
+            $("#dl").innerHTML = rows.map(d => {
+              const c = cons.find(x => x.donorId === d.id);
+              const accepted = c && c.status === "Accepted";
+              const btn = d.sample ? `<button class="btn dk sm" data-s="1">Contact</button>`
+                : d.avail === false ? `<button class="btn dk sm" disabled>Not available</button>`
+                : !c ? `<button class="btn dk sm" data-c="${esc(d.id)}">Contact</button>`
+                : c.status === "Pending" ? `<button class="btn dk sm" disabled>Requested</button>`
+                : c.status === "Declined" ? `<button class="btn dk sm" disabled>Declined</button>` : "";
+              return `
+                <div class="card dn">
+                  <div class="av" aria-hidden="true">${esc(d.n[0])}</div>
+                  <div class="i">
+                    <b>${esc(d.n)}</b> · ${esc(d.g)} ${d.sample ? '<span class="tag y">Sample</span>' : ""}
+                    <small>${d.km ? d.km + " · " : ""}${esc(d.city)}, ${esc(d.state)} · Available: ${esc(d.av)}</small>
+                    <small>${esc(d.line)}</small>
+                    <small>${organ ? "Transplant hospital" : "Can donate at"}: ${esc((d.at || []).slice(0, 2).join(", ") || "Not chosen")}</small>
+                    ${accepted ? `<small><b>Accepted · Contact: ${esc(d.phone || d.email)}</b></small>` : ""}
+                  </div>
+                  <span class="tag ${d.m === "Good" ? "b" : ""}">${d.m} match</span>
+                  ${btn}
+                </div>`;
+            }).join("") || `<p>Try removing a filter, or untick "available only" to see all donors.</p>`;
+
+            // Real donor: send a contact request (donor must accept first)
+            document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
+              const list = contacts();
+              if (!list.some(x => x.donorId === b.dataset.c))
+                list.unshift({ id: "c" + Date.now(), donorId: b.dataset.c, hospital: "City Care Hospital (sample)", status: "Pending" });
+              saveContacts(list);
+              toast("Contact request sent. The donor must accept before details are shared.");
+              run();
+            });
+            // Sample donor
+            document.querySelectorAll("[data-s]").forEach(b => b.onclick = () =>
+              toast("This is a sample donor. Register a donor to try the full contact flow."));
+          };
+
+          $("#f0").onchange = () => { fill(); run(); };
+          $("#fst").onchange = () => { fillCity(); run(); };
+          ["f1", "fct", "fa", "f3"].forEach(id => $("#" + id).onchange = run);
+          $("#fs").onclick = run;
+
+          // Coming from "Find donors" on a request? Pre-fill the filters.
+          if (DONOR_PREFILL) {
+            $("#f0").value = DONOR_PREFILL.type;
+            fill();
+            $("#f1").value = DONOR_PREFILL.organ || DONOR_PREFILL.bg || "";
+            DONOR_PREFILL = null;
+          } else fill();
+          fillCity();
+          run();
+        });
+
+        return `
+          <div class="dash">
+            ${HSB("#/hospital/donors")}
+            <div class="main">
+              <div class="mh"><div>
+                <h2>Find Potential Donors</h2>
+                <span style="color:var(--mut)" id="cnt"></span>
+              </div></div>
+
+              <div class="fb" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+                <div><label for="f0">Donor type</label><select id="f0"><option>Blood</option><option>Organ</option></select></div>
+                <div><label for="f1" id="f1l">Patient's blood group</label><select id="f1"></select></div>
+                <div><label for="fst">State</label><select id="fst"><option value="">All states</option>${stateOptions}</select></div>
+                <div><label for="fct">City</label><select id="fct"></select></div>
+                <div><label for="f3">Sort By</label>
+                  <select id="f3">
+                    <option value="best">Best match first</option>
+                    <option value="soon">Available soonest</option>
+                    <option value="name">Name (A to Z)</option>
+                  </select>
+                </div>
+                <button class="btn dk" id="fs">Search</button>
+              </div>
+
+              <label style="font-weight:400;display:flex;gap:8px;align-items:center;margin:0 0 14px">
+                <input type="checkbox" id="fa" checked style="width:auto;min-height:0"> Show only donors who are available to be contacted
+              </label>
+
+              <div id="dl"></div>
+
+              <p style="color:var(--mut);font-size:13px">Matches use blood-group compatibility, location and availability. Donors are shown by first name only until they accept a contact request.</p>
+            </div>
+          </div>`;
+      },
+
+      /* ---------- ADMIN DASHBOARD ---------- */
+      admin: () => `
+        <div class="dash">
+          ${SB("#/admin", [
+            ["#/admin", "Dashboard",      "▦"],
+            ["#/admin", "Donors",         "☺"],
+            ["#/admin", "Hospitals",      "▣"],
+            ["#/admin", "Blood Requests", "♦"],
+            ["#/admin", "Organ Requests", "♡"],
+            ["#/admin", "Analytics",      "▤"]
+          ])}
+          <div class="main">
+            <div class="mh"><div>
+              <h2>Admin Dashboard</h2>
+              <span style="color:var(--mut)">Overview of system activity and key statistics (sample data).</span>
+            </div></div>
+
+            <div class="stats">
+              ${[["Total Donors", 248], ["Blood Requests", 32], ["Organ Requests", 7], ["Hospitals", 12]]
+                .map(([label, n]) => `<div class="card"><span>${label}</span><b>${n}</b></div>`).join("")}
+            </div>
+
+            <div class="two" style="grid-template-columns:1fr 1.2fr">
+              <div class="card">
+                <h3>Blood Group Distribution</h3>
+                <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+                  <div class="donut" role="img" aria-label="Donut chart of sample blood groups">
+                    <div><span><b>248</b>Total donors</span></div>
+                  </div>
+                  <div class="leg">
+                    ${[["O+", "28%", "#D7192D"], ["O-", "10%", "#F97316"], ["B+", "24%", "#F59E0B"], ["B-", "8%", "#16A34A"],
+                       ["A+", "8%", "#38BDF8"], ["AB+", "3%", "#A78BFA"], ["Others", "22%", "#CBD5E1"]]
+                      .map(x => `<div><i style="background:${x[2]}"></i>${x[0]} ${x[1]}</div>`).join("")}
+                  </div>
+                </div>
+              </div>
+
+              <div class="card"><h3>Recent Requests</h3>${requestsTable()}</div>
+            </div>
+          </div>
+        </div>`,
+
+              /* ---------- LIVE RADAR (donors around a location) ---------- */
+      radar: () => {
+        const R = 200, C = 260;                       // radar radius and centre inside the 520 x 520 drawing
+        let center = { lat: null, lon: null, label: "Ghaziabad, Uttar Pradesh" };
+        let all = [];                                 // every donor with distance and direction
+        let sel = null;                               // id of the donor that was clicked
+        let notice = "";
+
+        setTimeout(() => {
+          const isOrgan = () => $("#rt").value === "Organ";
+          const radius  = () => +$("#rr").value;
+
+          // second filter follows the donor type
+          const fillFilter = () => {
+            $("#rfl").textContent = isOrgan() ? "Organ needed" : "Patient's blood group";
+            $("#rf").innerHTML = isOrgan()
+              ? `<option value="">All organs</option>` + ORGAN_NAMES.map(o => `<option>${esc(o)}</option>`).join("")
+              : `<option value="">All groups</option>` + bloodOptions;
+          };
+          const fillCity = keep => {
+            const cs = INDIA[$("#rst").value] || [];
+            $("#rc").innerHTML = `<option value="">Select city</option>` + cs.map(c => `<option>${esc(c)}</option>`).join("");
+            if (keep) $("#rc").value = keep;
+          };
+
+          // donors that match the filters and sit inside the radius
+          const visible = () => {
+            const f = $("#rf").value, organ = isOrgan();
+            return all.filter(d => d.type === (organ ? "Organ" : "Blood") && d.km <= radius()
+              && (!f || (organ ? d.organs.includes(f) : (CAN_GIVE[d.g] || []).includes(f))));
+          };
+
+          const info = rows => {
+            const d = all.find(x => x.id === sel);
+            if (!d) return `
+              <h3>How to use the Radar:</h3>
+              <p>1. The red center is your current location (<b>${esc(center.label)}</b>).</p>
+              <p>2. Blips show registered donors positioned by their relative distance and compass direction.</p>
+              <p>3. Click any dot on the radar to inspect their blood group, distance, and send an emergency contact request.</p>
+              <p class="rmuted">${rows.length} donor${rows.length === 1 ? "" : "s"} within ${radius()} km. Positions are approximate (city level) to protect privacy. Donors accept or decline before any contact details are shared.</p>
+              ${notice ? `<p class="rwarn">${esc(notice)}</p>` : ""}`;
+            const c = contacts().find(x => x.donorId === d.id);
+            const btn = d.sample ? `<button class="btn" id="rreq">Send emergency contact request</button>`
+              : !c ? `<button class="btn" id="rreq">Send emergency contact request</button>`
+              : `<button class="btn" disabled>Request ${esc(c.status.toLowerCase())}</button>`;
+            return `
+              <h3>${esc(d.n)} · ${esc(d.g)} ${d.sample ? '<span class="tag y">Sample</span>' : ""}</h3>
+              <div class="rq"><span>Distance</span><b>${d.km < 1 ? Math.round(d.km * 1000) + " m" : d.km.toFixed(1) + " km"}</b></div>
+              <div class="rq"><span>Direction</span><b>${compass(d.deg)} (${Math.round(d.deg)}°)</b></div>
+              <div class="rq"><span>Available</span><b>${esc(d.av)}</b></div>
+              ${d.type === "Organ" ? `<div class="rq"><span>Willing to donate</span><b>${esc(d.organs.join(", ") || "not chosen")}</b></div>` : ""}
+              <p class="rmuted">Exact address stays private. The position is approximate.</p>
+              <div class="rbtns">${btn} <button class="btn ghost" id="rback">← How to use</button></div>`;
+          };
+
+          const draw = () => {
+            const rows = visible(), rad = radius();
+            const rings = [.25, .5, .75, 1].map(f => `
+              <circle cx="${C}" cy="${C}" r="${R * f}" class="${f === 1 ? "r-edge" : "r-ring"}"/>
+              <text x="${C + 8}" y="${C - R * f - 5}" class="r-lbl">${rad * f < 1 ? Math.round(rad * f * 1000) + " m" : +(rad * f).toFixed(1) + " km"}</text>`).join("");
+
+            const blips = rows.map(d => {
+              const r = d.km / rad * R, a = d.deg * Math.PI / 180;
+              const x = C + r * Math.sin(a), y = C - r * Math.cos(a);
+              return `<g class="blip ${d.id === sel ? "sel" : ""}" data-id="${esc(d.id)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" tabindex="0" role="button" aria-label="${esc(d.g)} donor, ${d.km.toFixed(1)} kilometres">
+                <circle r="13" fill="transparent"/><circle r="9" class="b-ring"/><circle r="5" class="b-dot"/>
+                <text y="-15" text-anchor="middle" class="b-txt">${esc(d.g)}</text></g>`;
+            }).join("");
+
+            $("#rsvg").innerHTML = `
+              <circle cx="${C}" cy="${C}" r="250" class="r-out"/>
+              <circle cx="${C}" cy="${C}" r="${R}" class="r-fill"/>
+              ${rings}
+              <line x1="${C - R}" y1="${C}" x2="${C + R}" y2="${C}" class="r-cross"/>
+              <line x1="${C}" y1="${C - R}" x2="${C}" y2="${C + R}" class="r-cross"/>
+              <text x="${C}" y="${C - R - 18}" text-anchor="middle" class="r-dir">N</text>
+              <text x="${C + R + 26}" y="${C + 4}" text-anchor="middle" class="r-dir">E</text>
+              <text x="${C}" y="${C + R + 28}" text-anchor="middle" class="r-dir">S</text>
+              <text x="${C - R - 26}" y="${C + 4}" text-anchor="middle" class="r-dir">W</text>
+              <g class="sweep">
+                <path d="M${C} ${C} L${C - R * Math.sin(Math.PI / 3)} ${C - R * Math.cos(Math.PI / 3)} A${R} ${R} 0 0 1 ${C} ${C - R} Z" class="r-wedge"/>
+                <line x1="${C}" y1="${C}" x2="${C}" y2="${C - R}" class="r-beam"/>
+              </g>
+              <circle cx="${C}" cy="${C}" r="11" class="r-you"/>
+              <text x="${C}" y="${C + 30}" text-anchor="middle" class="r-youtxt">YOU</text>
+              ${blips}`;
+            $("#rv").textContent = rad + " km";
+            $("#rinfo").innerHTML = info(rows);
+
+            if ($("#rreq")) $("#rreq").onclick = () => {
+              const d = all.find(x => x.id === sel);
+              if (!d) return;
+              if (d.sample) { toast("This is a sample donor. Register a donor to try the full contact flow."); return; }
+              const list = contacts();
+              if (!list.some(x => x.donorId === d.id))
+                list.unshift({ id: "c" + Date.now(), donorId: d.id, hospital: "City Care Hospital (sample)", status: "Pending" });
+              saveContacts(list);
+              toast("Contact request sent. The donor must accept before details are shared.");
+              draw();
+            };
+            if ($("#rback")) $("#rback").onclick = () => { sel = null; draw(); };
+          };
+
+          // find the centre, place every donor, then draw
+          const load = async () => {
+            notice = "";
+            $("#rinfo").innerHTML = "<p>Scanning…</p>";
+            try {
+              if (center.fromGps !== true) {
+                const p = await cityPoint($("#rc").value, $("#rst").value);
+                center = { lat: p.lat, lon: p.lon, label: $("#rc").value + ", " + $("#rst").value };
+              }
+            } catch (e) {
+              center = { lat: null, lon: null, label: ($("#rc").value || "your area") + ", " + $("#rst").value };
+              notice = "Could not load map data (check your internet). Showing sample donors only.";
+            }
+
+            const mine = [];
+if (center.lat !== null) {
+  const EXACT_ALWAYS = true;   // false karoge to exact location sirf donor ke Accept karne ke baad dikhegi
+  const blur = v => Math.round(v * 100) / 100;   // approx 1 km
+
+  for (const d of registeredDonors().filter(x => x.av !== false)) {
+    try {
+      const exact = d.lat != null && d.lon != null;
+      let lat, lon;
+      if (exact) {
+        const ok = EXACT_ALWAYS || contacts().some(c => c.donorId === d.id && c.status === "Accepted");
+        lat = ok ? d.lat : blur(d.lat);
+        lon = ok ? d.lon : blur(d.lon);
+      } else { const p = await cityPoint(d.city, d.state); lat = p.lat; lon = p.lon; }
+
+      let km = distKm(center.lat, center.lon, lat, lon);
+      let deg = bearingDeg(center.lat, center.lon, lat, lon);
+      if (!exact && km < 1.5) { km = 2.5 + hash01(d.id) * 4.5; deg = hash01(d.id + "x") * 360; }
+
+      mine.push({ id: d.id, n: shortName(d.name), type: d.type === "organ" ? "Organ" : "Blood", g: d.bg, km, deg,
+                  av: "Available", organs: d.organs || [], sample: false });
+    } catch (e) { }
+  }
+}
+
+            all = [...mine, ...RADAR_SAMPLE];
+            draw();
+          };
+
+          // events
+          $("#rr").oninput = draw;
+          $("#rt").onchange = () => { fillFilter(); sel = null; draw(); };
+          $("#rf").onchange = () => { sel = null; draw(); };
+          $("#rst").onchange = () => { center.fromGps = false; fillCity(); };
+          $("#rc").onchange = () => { center.fromGps = false; if ($("#rc").value) load(); };
+          $("#rgps").onclick = () => {
+            if (!navigator.geolocation) { toast("Your browser cannot share its location."); return; }
+            navigator.geolocation.getCurrentPosition(
+              pos => { center = { lat: pos.coords.latitude, lon: pos.coords.longitude, label: "your GPS location", fromGps: true }; load(); },
+              () => toast("Location permission was not given."));
+          };
+          const pick = e => { const g = e.target.closest(".blip"); if (g) { sel = g.dataset.id; draw(); } };
+          $("#rsvg").onclick = pick;
+          $("#rsvg").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); } };
+
+          // start at Ghaziabad, Uttar Pradesh
+          $("#rst").value = "Uttar Pradesh";
+          fillCity("Ghaziabad");
+          fillFilter();
+          load();
+        });
+
+        return `
+            <div class="dash">
+            ${HSB("#/radar")}
+            <div class="main">
+            <section class="radar-card">
+              <div class="radar-head">
+                <h2><span class="radar-ic" aria-hidden="true">◎</span> Live Radar Scanner (360° Proximity)</h2>
+                <label class="radar-r" for="rr">Radar Radius:
+                  <input id="rr" type="range" min="1" max="50" value="25">
+                  <b id="rv">25 km</b>
+                </label>
+              </div>
+
+              <div class="radar-filters">
+                <div><label for="rt">Donor type</label><select id="rt"><option>Blood</option><option>Organ</option></select></div>
+                <div><label for="rf" id="rfl">Patient's blood group</label><select id="rf"></select></div>
+                <div><label for="rst">Your state</label><select id="rst"><option value="">Select state</option>${stateOptions}</select></div>
+                <div><label for="rc">Your city</label><select id="rc"></select></div>
+                <button class="btn ghost" id="rgps" type="button">Use my GPS ⌖</button>
+              </div>
+
+              <div class="radar-body">
+                <div class="radar-view"><svg id="rsvg" viewBox="0 0 520 520" role="img" aria-label="Radar showing nearby donors"></svg></div>
+                <div class="radar-side" id="rinfo" aria-live="polite"></div>
+              </div>
+            </section>
+            </div>
+          </div>`;
+      },
+
+      /* ---------- ORGAN INFORMATION ---------- */
+      organ: () => `
+        <div class="wrap"><div class="card" style="max-width:720px;margin:auto">
+          <h2 style="margin-top:0">Organ donation information</h2>
+          <p style="color:var(--navy)">Blood donation and organ donation are separate. Blood can be donated regularly while you're alive. Organ donation follows legal consent rules and is coordinated only by authorised transplant networks.</p>
+          <p style="color:var(--navy)">LifeLink does not match organs to recipients. Register your wishes with your national or state transplant organisation and tell your family.</p>
+          <p style="font-size:13px">Official resource links still need to be verified by the team before launch.</p>
+        </div></div>`
+    };
+
+    /* =========================================================
+       6. ROUTER
+       Maps the URL hash to a page function in P.
+       ========================================================= */
+    const ROUTES = {
+      "":                  "home",
+      login:               "login",
+      me:                  "me",
+      register:            "register",
+      "register/blood":    "regBlood",
+      "register/organ":    "regOrgan",
+      hospital:            "hospital",
+      "hospital/create":   "create",
+      "hospital/create/blood": "createBlood",
+      "hospital/create/organ": "createOrgan",
+      "hospital/requests": "requests",
+      "hospital/donors":   "donors",
+      admin:               "admin",
+       radar:               "radar",
+      organ:               "organ"
+    };
+    const ANCHORS = ["about", "resources", "contact"];   // scroll targets on the home page
+
+    // Makes the matching top-menu link red
+  function setActive(id) {
+         const group = { create: "hospital", createBlood: "hospital", createOrgan: "hospital", requests: "hospital", donors: "hospital", radar: "hospital" };   // hospital sub-pages -> "Hospitals"
+  const want = group[id] || id;
+  document.querySelectorAll(".links a").forEach(a => a.classList.toggle("on", a.dataset.p === want));
+  }
+
+    function route() {
+      const hash = location.hash.replace(/^#\/?/, "");
+      const key = ROUTES[hash];
+
+      // Unknown page
+      if (!key && !ANCHORS.includes(hash)) {
+        $("#app").innerHTML = `
+          <div class="wrap" style="text-align:center">
+            <h1 style="font-size:48px">404</h1>
+            <p>That page doesn't exist.</p>
+            <a class="btn" href="#/">Go to home</a>
+          </div>`;
+        return;
+      }
+
+      // In-page anchor (About / Resources / Contact)
+    if (!key) {
+    if (!$("#home-on")) $("#app").innerHTML = P.home();
+    document.getElementById(hash)?.scrollIntoView();
+   setActive(hash);                          // About / Contact turn red
+    $("#top").classList.remove("open");       // closes the mobile menu
+    return;
+    }
+
+      // Normal page
+      $("#app").innerHTML = P[key]();
+
+      // Highlight the active nav link
+setActive(key);
+
+      $("#top").classList.remove("open");
+      window.scrollTo(0, 0);
+    }
+
+    /* =========================================================
+   8. CHAT ASSISTANT (rule-based, runs in the browser)
+   Answers questions about using the site and about available donors.
+   ========================================================= */
+const CHAT_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`;
+const CHAT_CHIPS = ["How do I register as a blood donor?", "Find B+ donors", "Who can donate to O-?", "How do I request blood?", "How does the radar work?"];
+const ORGAN_WORDS = { kidney: ["Kidney", "Kidneys"], liver: ["Part of liver", "Liver"], heart: ["Heart"], lung: ["Lungs"], cornea: ["Corneas (eyes)"], eye: ["Corneas (eyes)"],
+                      skin: ["Skin"], pancreas: ["Pancreas"], intestine: ["Small intestine"], bone: ["Bones and tissue"], valve: ["Heart valves"] };
+
+// Help answers (first matching rule wins)
+const CHAT_KB = [
+  [/^(hi|hii|hello|hey|namaste|good (morning|afternoon|evening))\b/, `Hello! I can help you use LifeLink and find available donors. Ask me something like <i>"Find O- donors in Lucknow"</i> or use a button below.`],
+  [/thank/, `You're welcome! Ask me anything else about LifeLink.`],
+  [/organ|kidney|liver|cornea|pledge/, `For <b>organ donation</b> use <a href="#/register/organ">Organ donor registration</a>. You tick the organs you are willing to donate and see nearby transplant hospitals. This only records your interest. Real organ donation needs legal and family consent, so also pledge with NOTTO/SOTTO. More: <a href="#/organ">Organ information</a>.`],
+  [/radar|map|nearby donor|around me/, `The <a href="#/radar">Live Radar</a> shows donors around a city or your GPS spot. The red centre is you and the green dots are donors with their blood group. Move the radius slider (5 to 50 km), click a dot for details and send a contact request. Positions are approximate to protect privacy.`],
+  [/(request|need|require|urgent).*(blood|organ|donor)|hospital|create request|my request/, `To <b>request blood or an organ</b> (hospital side):<ol><li>Open the <a href="#/hospital">Hospital dashboard</a>.</li><li>Choose <a href="#/hospital/create">Create Request</a>, pick blood or organ, fill the details and confirm.</li><li>Open <a href="#/hospital/requests">My Requests</a> and press <i>Find donors</i> to see matching donors.</li></ol>`],
+  [/log ?in|otp|code|sign in|password/, `Login uses a one-time code:<ol><li>Open <a href="#/login">Login</a> and enter your email (donors must register first).</li><li>A 6-digit code is emailed to you (valid 5 minutes).</li><li>Enter it to open your profile (donor) or dashboard (hospital).</li></ol>`],
+  [/(search|find|look).*(donor)|donor search/, `<a href="#/hospital/donors">Donor Search</a> filters by Blood or Organ, the patient's blood group (compatibility), state, city and availability. The best match is listed first. Press <i>Contact</i> to send a request. You can also ask me, for example <i>"Find A+ donors in Delhi"</i>.`],
+  [/contact|phone|number|reach|call|message/, `You cannot see a donor's phone number straight away. A hospital sends a <b>contact request</b> from Donor Search or the Radar. The donor accepts or declines in their profile, and contact details are shown only after acceptance.`],
+  [/availab|not available|profile|my account/, `Donors can mark themselves available or not in their profile (<a href="#/me">My profile</a> after login). Only available donors appear in search and on the radar.`],
+  [/privacy|safe|secure|consent|data|trust/, `LifeLink protects donors: three consent boxes at registration, names shown as first name and initial, contact only after the donor accepts, and approximate radar positions. LifeLink is a student prototype and does not replace hospitals or blood banks.`],
+  [/regist|sign ?up|become|how.*donat|join|donate blood|donor form/, `To register as a <b>blood donor</b>:<ol><li>Open <a href="#/register/blood">Blood donor registration</a>.</li><li>Fill 5 steps: personal details, blood group, state and city, notes and consent.</li><li>In step 3 you can pick nearby hospitals and optionally share your area for the radar.</li><li>Log in later with your email to see requests and set your availability.</li></ol>`],
+  [/what is|about|lifelink|how.*work|help|what can you/, `LifeLink connects blood and organ donors with hospitals. Donors register, hospitals post requests and search donors, and donors accept or decline. Ask me about registering, requests, the radar, or available donors for a blood group, for example <i>"B+ donors in Delhi"</i>.`]
+];
+
+// "AB+", "o negative", "B-" ...  ->  "AB+", "O-", "B-" (or null)
+function chatGroup(t) {
+  const m = t.match(/\b(ab|a|b|o)\s*([+\-\u2212\u2013]|positive|negative|pos|neg)(?![a-z])/i);
+  if (!m) return null;
+  return m[1].toUpperCase() + (/^[+]|^pos/i.test(m[2]) ? "+" : "-");
+}
+
+// finds a city (and its state) or a state in the text
+function chatPlace(t) {
+  const has = w => new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(t);
+  for (const [state, cities] of Object.entries(INDIA)) for (const c of cities) if (has(c)) return { city: c, state };
+  for (const state of Object.keys(INDIA)) if (has(state)) return { city: "", state };
+  return null;
+}
+
+// available donors, shortened names only
+const chatBloodPool = () => [
+  ...registeredDonors().filter(d => d.type === "blood" && d.av !== false).map(d => ({ n: shortName(d.name), g: d.bg, city: d.city, state: d.state, sample: false })),
+  ...RADAR_SAMPLE.filter(d => d.type === "Blood").map(d => ({ n: d.n, g: d.g, city: "", state: "", sample: true }))
+];
+const chatOrganPool = () => [
+  ...registeredDonors().filter(d => d.type === "organ" && d.av !== false).map(d => ({ n: shortName(d.name), g: d.bg, city: d.city, state: d.state, organs: d.organs || [], sample: false })),
+  ...RADAR_SAMPLE.filter(d => d.type === "Organ").map(d => ({ n: d.n, g: d.g, city: "", state: "", organs: d.organs, sample: true }))
+];
+const inPlace = (pool, p) => !p ? pool : pool.filter(d => !d.sample && (p.city ? compact(d.city) === compact(p.city) : compact(d.state) === compact(p.state)));
+const placeText = p => p ? " in " + esc(p.city || p.state) : "";
+const chatNote = `<small>Names are shortened for privacy. To contact someone, open <a href="#/hospital/donors">Donor Search</a> or the <a href="#/radar">Radar</a>. The donor must accept first, and the blood bank makes the final compatibility check.</small>`;
+const lineOf = d => `<li>${esc(d.n)} · ${esc(d.g)}${d.city ? " · " + esc(d.city) : ""}${d.sample ? " <i>(sample)</i>" : ""}</li>`;
+
+function chatBloodAnswer(g, p) {
+  const pool = inPlace(chatBloodPool(), p);
+  const same = pool.filter(d => d.g === g);
+  const other = pool.filter(d => d.g !== g && (CAN_GIVE[d.g] || []).includes(g));
+  if (!same.length && !other.length)
+    return `I could not find any available donors for <b>${g}</b>${placeText(p)} right now. ${p ? `Try asking without the place, for example <i>"${g} donors"</i>, or ` : "Try again later, or "}<a href="#/hospital/create">create a request</a>.`;
+  const by = {}; other.forEach(d => by[d.g] = (by[d.g] || 0) + 1);
+  const breakdown = Object.entries(by).map(([k, v]) => `${k} (${v})`).join(", ");
+  return `<b>Patient needs ${g}</b>${placeText(p)}:<ul>
+    <li><b>${same.length}</b> available donor${same.length === 1 ? "" : "s"} with ${g}</li>
+    <li><b>${other.length}</b> with another compatible group${breakdown ? ": " + breakdown : ""}</li></ul>
+    ${same.length ? "<b>Same group:</b><ul>" + same.slice(0, 5).map(lineOf).join("") + "</ul>" : ""}
+    ${same.length > 5 ? `<small>Showing 5 of ${same.length}.</small>` : ""}${chatNote}`;
+}
+
+function chatOrganAnswer(word, p) {
+  const names = ORGAN_WORDS[word];
+  const rows = inPlace(chatOrganPool(), p).filter(d => d.organs.some(o => names.includes(o)));
+  if (!rows.length) return `No available organ donors have chosen <b>${esc(names[0])}</b>${placeText(p)} right now.`;
+  return `<b>${rows.length}</b> available organ donor${rows.length === 1 ? "" : "s"} willing to donate <b>${esc(names[0])}</b>${placeText(p)}:<ul>${rows.slice(0, 5).map(lineOf).join("")}</ul>
+    <small>Organ donation needs legal and family consent, and allocation is done only by NOTTO/SOTTO. This list only shows interest.</small>${chatNote}`;
+}
+
+function chatReply(text) {
+  const t = text.toLowerCase().trim();
+  if (!t) return "";
+  const g = chatGroup(t), p = chatPlace(t);
+
+  // blood group rules: "who can donate to O-", "O+ can give to whom"
+  if (g && /(who|which)/.test(t) && /(give|donate|receive)/.test(t)) {
+    const givers = Object.keys(CAN_GIVE).filter(k => CAN_GIVE[k].includes(g));
+    return `Groups that can give blood to <b>${g}</b>: <b>${givers.join(", ")}</b>.<small>The blood bank always confirms compatibility.</small>`;
+  }
+  if (g && /(give|donate)\s*to|can\s+(give|donate)|compatib/.test(t) && !/donors?\b/.test(t))
+    return `<b>${g}</b> can give blood to: <b>${CAN_GIVE[g].join(", ")}</b>.<small>The blood bank always confirms compatibility.</small>`;
+
+  // donors for a blood group
+  if (g) return chatBloodAnswer(g, p);
+
+  // donors with an organ
+  for (const w of Object.keys(ORGAN_WORDS))
+    if (t.includes(w) && /(donor|available|who|any|find|list|show)/.test(t)) return chatOrganAnswer(w, p);
+
+  // "any donors in Delhi?" without a group
+  if (p && /(donor|available|who|any)/.test(t))
+    return `Which blood group do you need${placeText(p)}? Type it like <i>"B+ donors${placeText(p)}"</i>.`;
+
+  for (const [re, ans] of CHAT_KB) if (re.test(t)) return ans;
+  return `I can help with: registering as a donor, requesting blood, donor search, the radar, login, and available donors for a blood group (for example <i>"Find O- donors in Lucknow"</i>). Try one of the buttons below.`;
+}
+
+function initChat() {
+  if ($("#chat")) return;
+  const wrap = document.createElement("div");
+  wrap.id = "chat";
+  wrap.innerHTML = `
+    <button class="chat-fab" id="chat-open" aria-label="Open the LifeLink assistant">${CHAT_ICON}</button>
+    <section class="chat-panel" id="chat-panel" hidden aria-label="LifeLink assistant">
+      <header><div><b>LifeLink Assistant</b><small>Ask about donors or how to use the site</small></div><button id="chat-close" aria-label="Close chat">✕</button></header>
+      <div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>
+      <div class="chat-chips" id="chat-chips">${CHAT_CHIPS.map(c => `<button type="button">${esc(c)}</button>`).join("")}</div>
+      <div class="chat-in"><input id="chat-input" placeholder="Type your question…" autocomplete="off" aria-label="Your question"><button class="btn dk sm" id="chat-send" type="button">Send</button></div>
+    </section>`;
+  document.body.appendChild(wrap);
+
+  const panel = $("#chat-panel"), msgs = $("#chat-msgs"), input = $("#chat-input");
+  const add = (who, html) => { const d = document.createElement("div"); d.className = "m " + who; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; };
+  const send = text => {
+    text = String(text || "").trim().slice(0, 200);
+    if (!text) return;
+    add("usr", esc(text));
+    input.value = "";
+    setTimeout(() => add("bot", chatReply(text)), 250);
+  };
+  const open = () => {
+    panel.hidden = false;
+    if (!msgs.children.length) add("bot", `Hi! I'm the LifeLink assistant. I can show how to use the website and tell you which donors are available for a blood group. What do you need?`);
+    input.focus();
+  };
+
+  $("#chat-open").onclick = () => panel.hidden ? open() : (panel.hidden = true);
+  $("#chat-close").onclick = () => panel.hidden = true;
+  $("#chat-send").onclick = () => send(input.value);
+  input.onkeydown = e => { if (e.key === "Enter") send(input.value); };
+  $("#chat-chips").onclick = e => { const b = e.target.closest("button"); if (b) send(b.textContent); };
+  msgs.onclick = e => { if (e.target.closest("a") && innerWidth < 860) panel.hidden = true; };   // on phones, close the chat after opening a page
+}
+
+    /* =========================================================
+       7. START
+       ========================================================= */
+    $("#bg").onclick = () => $("#top").classList.toggle("open");   // mobile menu
+    addEventListener("hashchange", route);
+    route();
+        initChat();
+  </script>
+
+  <script src="lifelink-voice.js"></script>
+</body>
+</html>
